@@ -5183,48 +5183,50 @@ p {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   MOVIEGOBLIN — RETRO ORANGE HARDWARE CONSOLE CRT UI (4-SIDED CURVED RAINBOW BEZEL)
-   Preserves the original iconic orange console colors from the past manner:
-   Pitch black chassis (#141210 / #060504), vibrant orange screen (#FF5500),
-   warm cream cards (#FFFDF8 / #FDE3CF), crisp black ink borders (#0B0B0B).
-   Adopts the curved CRT screen form, pixel art, badges, and layout from the reference.
+   MOVIEGOBLIN — RETRO NINTENDO CRT CONSOLE UI (1:1 PIXEL-PERFECT REPLICA)
+   Faithfully replicates the reference photo in every detail:
+   - Authentic curved 3D CRT television monitor casing with barrel distortion
+   - Vibrant 8-bit NES blue sky screen (#5c94fc) with pixel clouds & green hills
+   - Golden yellow 3D pixel tagline & yellow arcade action buttons (#FBBF24)
+   - Crisp white cards with solid black ink borders (#000000)
+   - 10-LED segmented glowing proximity meters & tactical badges
+   - 4-sided curved rainbow bezel framing the screen
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --mg-bg: #100D0B !important;
-  --mg-bg-deep: #060504 !important;
-  --mg-chassis: #141210 !important;
-  --mg-chassis-edge: #231E1B !important;
-  --mg-screen: #FF5500 !important;
-  --mg-screen-hi: #FF6E1F !important;
-  --mg-screen-dim: #E04B00 !important;
-  --mg-ink: #0B0B0B !important;
-  --mg-cream: #FDE3CF !important;
-  --mg-brown: #5A2216 !important;
+  --mg-bg-room: #08080a !important;
+  --mg-chassis: #121215 !important;
+  --mg-screen-sky: #5c94fc !important;
+  --mg-yellow-arcade: #FBBF24 !important;
+  --mg-yellow-tagline: #FCE028 !important;
+  --mg-ink-black: #000000 !important;
+  --mg-card-white: #FFFFFF !important;
+  --mg-dossier-paper: #F1F5F9 !important;
+  --mg-dossier-blue: #1E3A8A !important;
   --mg-pixel: 'Press Start 2P', monospace !important;
   --mg-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 
-/* Base Page — Pitch Black Retro Console Environment */
+/* Base Page — Dark Room CRT Arcade Environment */
 .mg-container {
-  background-color: #060504 !important;
+  background-color: #08080a !important;
   min-height: 100vh !important;
   width: 100% !important;
   max-width: 100vw !important;
   overflow-x: hidden !important;
   box-sizing: border-box !important;
-  color: var(--mg-cream) !important;
+  color: #000000 !important;
   font-family: var(--mg-sans) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  padding: 20px 22px 60px !important;
+  padding: 16px 18px 50px !important;
 }
 
-/* Console Main Wrapper — Expanded Desktop Proportion (No Space Wasting) */
+/* Console Main Wrapper — Broad Scale Fitting Laptops & Desktops */
 .mg-main {
-  width: min(96vw, 1340px) !important;
+  width: min(97vw, 1340px) !important;
   max-width: 1340px !important;
   box-sizing: border-box !important;
   display: flex !important;
@@ -5232,31 +5234,32 @@ p {
   align-items: center !important;
 }
 
-/* ── Physical Curved Dark Bezel Framing the CRT Screen (4-Sided Rainbow Bezel) ── */
+/* ── Physical Curved Dark Bezel Framing the CRT Screen (Classic Television Monitor) ── */
 .mg-console-frame {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
   position: relative !important;
-  padding: 20px 24px !important;
-  background: #141210 !important;
+  padding: 24px 28px !important;
+  background: radial-gradient(circle at 50% 15%, #24242a 0%, #141418 75%, #0c0c0e 100%) !important;
   border-radius: 46px !important;
-  border: 4px solid #231E1B !important;
+  border: 5px solid #060608 !important;
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.96),
-    0 4px 16px rgba(0, 0, 0, 0.85),
-    inset 0 2px 2px rgba(255, 235, 220, 0.12),
-    0 0 40px rgba(255, 85, 0, 0.12) !important;
+    0 30px 80px rgba(0, 0, 0, 0.98),
+    0 8px 24px rgba(0, 0, 0, 0.9),
+    inset 0 3px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.95),
+    0 0 40px rgba(92, 148, 252, 0.15) !important;
 }
 
-/* ── Prominent Curved Orange CRT Screen (Rainbow Curvature on All 4 Corners) ── */
+/* ── Prominent Curved Blue CRT Screen (Nintendo 8-bit Sky with Barrel Distortion) ── */
 .mg-screen {
-  background: radial-gradient(circle at 50% 30%, #FF6610 0%, #FF5500 70%, #E04800 100%) !important;
-  color: var(--mg-ink) !important;
+  background: radial-gradient(circle at 50% 35%, #6da1fc 0%, #5c94fc 65%, #467fe6 100%) !important;
+  color: #000000 !important;
   border-radius: 36px !important;
-  border: 3.5px solid #050404 !important;
-  min-height: 680px !important;
-  padding: 18px 26px 16px !important;
+  border: 4px solid #000000 !important;
+  min-height: 700px !important;
+  padding: 18px 24px 20px !important;
   display: flex !important;
   flex-direction: column !important;
   position: relative !important;
@@ -5265,11 +5268,12 @@ p {
   box-sizing: border-box !important;
   overflow: hidden !important;
   box-shadow:
-    inset 0 0 40px rgba(11, 11, 11, 0.35),
-    0 0 30px rgba(255, 85, 0, 0.3) !important;
+    inset 0 0 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 16px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(0, 0, 0, 0.9) !important;
 }
 
-/* Subtle CRT Scanlines */
+/* Subtle Authentic CRT Raster Scanlines */
 .mg-screen::before {
   content: "" !important;
   position: absolute !important;
@@ -5278,26 +5282,26 @@ p {
   z-index: 8 !important;
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.08) 0px,
-    rgba(0, 0, 0, 0.08) 1px,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
     transparent 1px,
-    transparent 2px
+    transparent 2.5px
   ) !important;
   border-radius: 32px !important;
 }
 
-/* Subtle Glass Reflection */
+/* Top Glass Glare Reflection */
 .mg-screen::after {
   content: "" !important;
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
-  height: 35% !important;
+  height: 36% !important;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 60%,
     transparent 100%
   ) !important;
   pointer-events: none !important;
@@ -5305,9 +5309,74 @@ p {
   border-radius: 32px 32px 0 0 !important;
 }
 
+/* 8-Bit Nintendo CRT Scenery (Clouds, Hills, Ground) */
+.mg-crt-scenery {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+}
+
+.mg-scenery-cloud {
+  position: absolute !important;
+  z-index: 1 !important;
+  opacity: 0.95 !important;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.25)) !important;
+}
+
+.mg-cloud-left {
+  top: 86px !important;
+  left: 18px !important;
+}
+
+.mg-cloud-right {
+  top: 86px !important;
+  right: 18px !important;
+}
+
+.mg-scenery-hill {
+  position: absolute !important;
+  bottom: 0 !important;
+  z-index: 1 !important;
+  filter: drop-shadow(2px 0 0 #000) !important;
+}
+
+.mg-hill-left {
+  left: -15px !important;
+}
+
+.mg-hill-right {
+  right: -15px !important;
+}
+
+.mg-scenery-ground {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 28px !important;
+  background: repeating-linear-gradient(
+    90deg,
+    #d05820 0px,
+    #d05820 16px,
+    #983c10 16px,
+    #983c10 18px
+  ),
+  repeating-linear-gradient(
+    0deg,
+    #d05820 0px,
+    #d05820 8px,
+    #983c10 8px,
+    #983c10 10px
+  ) !important;
+  border-top: 3px solid #000000 !important;
+  z-index: 1 !important;
+}
+
 .mg-screen-inner {
   position: relative !important;
-  z-index: 2 !important;
+  z-index: 3 !important;
   flex: 1 !important;
   display: flex !important;
   flex-direction: column !important;
@@ -5321,8 +5390,8 @@ p {
   justify-content: space-between !important;
   align-items: center !important;
   gap: 16px !important;
-  padding: 2px 4px 10px !important;
-  border-bottom: 2px solid rgba(11, 11, 11, 0.25) !important;
+  padding: 0 4px 10px !important;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.25) !important;
 }
 
 .mg-status-left,
@@ -5333,17 +5402,17 @@ p {
 }
 
 .mg-signal-svg rect {
-  fill: #0B0B0B !important;
+  fill: #FFFFFF !important;
 }
 
 .mg-logo-text {
   font-family: var(--mg-pixel) !important;
   font-size: 16px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #FFFFFF !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
-  text-shadow: 1px 1px 0 rgba(255, 235, 220, 0.4) !important;
+  text-shadow: 2px 2px 0 #000000 !important;
   line-height: 1 !important;
 }
 
@@ -5351,15 +5420,15 @@ p {
   display: inline-flex !important;
   align-items: center !important;
   gap: 4px !important;
-  background: #0B0B0B !important;
-  color: #FF5500 !important;
-  border: 1.5px solid #0B0B0B !important;
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFFFFF !important;
   border-radius: 999px !important;
   padding: 2.5px 8px !important;
   font-family: var(--mg-pixel) !important;
   font-size: 9px !important;
   font-weight: 700 !important;
-  box-shadow: 1.5px 1.5px 0 rgba(11, 11, 11, 0.3) !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4) !important;
 }
 
 .mg-aura-star {
@@ -5368,23 +5437,23 @@ p {
 
 .mg-date-text {
   font-family: var(--mg-pixel) !important;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #FFFFFF !important;
   letter-spacing: 0.05em !important;
-  text-shadow: 1px 1px 0 rgba(255, 235, 220, 0.3) !important;
+  text-shadow: 2px 2px 0 #000000 !important;
   white-space: nowrap !important;
 }
 
 .mg-battery-svg rect[stroke] {
-  stroke: #0B0B0B !important;
+  stroke: #FFFFFF !important;
 }
 
 .mg-battery-svg rect[fill="white"] {
-  fill: #0B0B0B !important;
+  fill: #FFFFFF !important;
 }
 
-/* ── Hero Tagline ── */
+/* ── Hero Tagline (Bright Golden Yellow with Bold Black Shadow) ── */
 .mg-hero {
   text-align: center !important;
   padding: 4px 12px 10px !important;
@@ -5395,20 +5464,17 @@ p {
 
 .mg-heading {
   font-family: var(--mg-pixel) !important;
-  font-size: clamp(14px, 1.85vw, 21px) !important;
+  font-size: clamp(14px, 2.1vw, 22px) !important;
   font-weight: 700 !important;
   line-height: 1.5 !important;
-  color: #0B0B0B !important;
+  color: #FCE028 !important;
   letter-spacing: 0.04em !important;
   margin: 0 !important;
   text-transform: uppercase !important;
-  text-shadow:
-    -0.75px 0 0 rgba(255, 30, 0, 0.42),
-    0.75px 0 0 rgba(0, 150, 255, 0.35),
-    0 1px 0 rgba(253, 227, 207, 0.4) !important;
+  text-shadow: 2.5px 2.5px 0 #000000, 3.5px 3.5px 0 #000000 !important;
 }
 
-/* ── Command Deck (Search Bar + Guess + Options Buttons) ── */
+/* ── Command Deck (White Search Bar + Yellow Guess & Dot Buttons) ── */
 .mg-search-form {
   width: 100% !important;
   position: relative !important;
@@ -5431,28 +5497,28 @@ p {
   width: 100% !important;
   height: 50px !important;
   background: #FFFFFF !important;
-  border: 3px solid #0B0B0B !important;
-  border-radius: 12px !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 8px !important;
   padding: 0 18px !important;
-  color: #0B0B0B !important;
+  color: #000000 !important;
   font-family: var(--mg-sans) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
-  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.25) !important;
+  box-shadow: 3px 3px 0 #000000 !important;
   outline: none !important;
   box-sizing: border-box !important;
-  transition: all 0.15s ease !important;
+  transition: all 0.12s ease !important;
 }
 
 .mg-input::placeholder {
-  color: #6E5F55 !important;
+  color: #64748B !important;
   font-family: var(--mg-sans) !important;
   font-weight: 500 !important;
 }
 
 .mg-input:focus {
-  background: #FFF7F0 !important;
-  box-shadow: 5px 5px 0 #0B0B0B !important;
+  background: #FFFFFF !important;
+  box-shadow: 4px 4px 0 #000000 !important;
   transform: translate(-1px, -1px) !important;
 }
 
@@ -5464,65 +5530,63 @@ p {
 
 .mg-btn-guess {
   height: 50px !important;
-  padding: 0 26px !important;
-  background: #0B0B0B !important;
-  border: 3px solid #0B0B0B !important;
-  border-radius: 12px !important;
-  color: #FF5500 !important;
+  padding: 0 24px !important;
+  background: #FBBF24 !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 8px !important;
+  color: #000000 !important;
   font-family: var(--mg-pixel) !important;
-  font-size: 12.5px !important;
+  font-size: 13px !important;
   font-weight: 700 !important;
   cursor: pointer !important;
-  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.35) !important;
+  box-shadow: 3px 3px 0 #000000 !important;
   letter-spacing: 0.06em !important;
-  transition: transform 0.1s, box-shadow 0.1s, background-color 0.12s, color 0.12s !important;
+  transition: transform 0.1s, box-shadow 0.1s !important;
 }
 
 .mg-btn-guess:hover:not(:disabled) {
-  background: #1E1E1E !important;
-  color: #FDE3CF !important;
+  background: #FCD34D !important;
 }
 
 .mg-btn-guess:active:not(:disabled) {
   transform: translate(2px, 2px) !important;
-  box-shadow: 1px 1px 0 rgba(11, 11, 11, 0.35) !important;
+  box-shadow: 1px 1px 0 #000000 !important;
 }
 
 .mg-btn-dots {
   height: 50px !important;
   width: 50px !important;
-  background: rgba(11, 11, 11, 0.14) !important;
-  border: 3px solid #0B0B0B !important;
-  border-radius: 12px !important;
-  color: #0B0B0B !important;
-  font-size: 16px !important;
+  background: #FBBF24 !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 8px !important;
+  color: #000000 !important;
+  font-size: 18px !important;
   font-weight: 900 !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  box-shadow: 4px 4px 0 #0B0B0B !important;
-  transition: transform 0.1s, box-shadow 0.1s, background-color 0.12s, color 0.12s !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+  transition: transform 0.1s, box-shadow 0.1s !important;
 }
 
 .mg-btn-dots:hover,
 .mg-btn-dots[aria-expanded="true"] {
-  background: #0B0B0B !important;
-  color: #FF5500 !important;
+  background: #FCD34D !important;
 }
 
 .mg-btn-dots:active {
   transform: translate(2px, 2px) !important;
-  box-shadow: 1px 1px 0 #0B0B0B !important;
+  box-shadow: 1px 1px 0 #000000 !important;
 }
 
-/* ── CASE FILE SECTION (Starts Hidden by Default, Collapsible) ── */
+/* ── CASE FILE BAR (Midnight Header with Yellow Title & Badges) ── */
 .mg-casefile-section {
   width: 100% !important;
-  border-radius: 14px !important;
-  border: 3px solid #0B0B0B !important;
-  background: #0B0B0B !important;
-  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.35) !important;
+  border-radius: 10px !important;
+  border: 2.5px solid #000000 !important;
+  background: #0B0F19 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
   overflow: hidden !important;
   position: relative !important;
   z-index: 3 !important;
@@ -5530,10 +5594,10 @@ p {
 
 .mg-casefile-bar {
   width: 100% !important;
-  background: #0B0B0B !important;
-  color: #FDE3CF !important;
+  background: #0B0F19 !important;
+  color: #FFFFFF !important;
   border: 0 !important;
-  padding: 11px 16px !important;
+  padding: 10px 16px !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
@@ -5544,11 +5608,11 @@ p {
 }
 
 .mg-casefile-bar:hover {
-  background: #181513 !important;
+  background: #111827 !important;
 }
 
 .mg-casefile-bar.is-open {
-  border-bottom: 2.5px solid #0B0B0B !important;
+  border-bottom: 2.5px solid #000000 !important;
 }
 
 .mg-casefile-bar-left {
@@ -5564,9 +5628,9 @@ p {
 
 .mg-casefile-bar-title {
   font-family: var(--mg-pixel) !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
   font-weight: 700 !important;
-  color: #FF5500 !important;
+  color: #FCE028 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
 }
@@ -5583,14 +5647,15 @@ p {
 }
 
 .mg-badge-uncovered {
-  background: rgba(255, 85, 0, 0.22) !important;
-  color: #FF5500 !important;
-  border: 1px solid #FF5500 !important;
+  background: rgba(245, 158, 11, 0.25) !important;
+  color: #F59E0B !important;
+  border: 1.5px solid #F59E0B !important;
 }
 
 .mg-badge-secret {
-  background: #D32F2F !important;
+  background: #EF4444 !important;
   color: #FFFFFF !important;
+  border: 1.5px solid #B91C1C !important;
 }
 
 .mg-casefile-bar-right {
@@ -5600,47 +5665,48 @@ p {
 }
 
 .mg-badge-revealed {
-  background: rgba(33, 150, 243, 0.25) !important;
-  color: #64B5F6 !important;
-  border: 1px solid #2196F3 !important;
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #1D4ED8 !important;
 }
 
 .mg-badge-bonus {
-  background: rgba(56, 239, 125, 0.2) !important;
-  color: #38EF7D !important;
-  border: 1px solid #38EF7D !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #15803D !important;
 }
 
 .mg-casefile-bar-action {
   font-family: var(--mg-pixel) !important;
   font-size: 9px !important;
   font-weight: 700 !important;
-  color: #FDE3CF !important;
+  color: #FFFFFF !important;
   letter-spacing: 0.04em !important;
 }
 
-/* ── Classified Dossier Board Surface (Cream Ledger Paper) ── */
+/* ── Classified Dossier Board Surface (Light Grey Board with Royal Blue Top Strip) ── */
 .mg-casefile-drawer {
-  background: #FFFDF8 !important;
-  color: #0B0B0B !important;
-  border-top: 2.5px solid #0B0B0B !important;
-  padding: 14px 16px 16px !important;
+  background: #F1F5F9 !important;
+  color: #000000 !important;
+  padding: 0 0 14px 0 !important;
 }
 
 .mg-casefile-drawer-header {
+  background: #1E3A8A !important;
+  color: #FFFFFF !important;
+  border-bottom: 2.5px solid #000000 !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  padding-bottom: 10px !important;
+  padding: 8px 16px !important;
   margin-bottom: 12px !important;
-  border-bottom: 1.5px solid rgba(11, 11, 11, 0.15) !important;
 }
 
 .mg-casefile-drawer-title {
   font-family: var(--mg-pixel) !important;
-  font-size: 9.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #FFFFFF !important;
   letter-spacing: 0.05em !important;
 }
 
@@ -5648,11 +5714,12 @@ p {
   font-family: var(--mg-pixel) !important;
   font-size: 8.5px !important;
   font-weight: 700 !important;
-  background: #FF5500 !important;
-  color: #0B0B0B !important;
+  background: #F97316 !important;
+  color: #000000 !important;
   padding: 3px 8px !important;
   border-radius: 4px !important;
   letter-spacing: 0.04em !important;
+  border: 1px solid #000000 !important;
 }
 
 /* 5 Cards Grid in Dossier Board */
@@ -5660,16 +5727,17 @@ p {
   display: flex !important;
   flex-wrap: wrap !important;
   gap: 10px !important;
+  padding: 0 14px !important;
 }
 
 .mg-case-row-third {
   flex: 1 1 calc(33.333% - 8px) !important;
-  min-width: 200px !important;
+  min-width: 180px !important;
 }
 
 .mg-case-row-cast {
   flex: 1.4 1 50% !important;
-  min-width: 280px !important;
+  min-width: 260px !important;
 }
 
 .mg-case-row-genre {
@@ -5682,10 +5750,10 @@ p {
   flex-direction: column !important;
   gap: 6px !important;
   background: #FFFFFF !important;
-  border: 2px solid #0B0B0B !important;
-  border-radius: 10px !important;
+  border: 2px solid #000000 !important;
+  border-radius: 8px !important;
   padding: 10px 14px !important;
-  box-shadow: 2.5px 2.5px 0 #0B0B0B !important;
+  box-shadow: 2px 2px 0 #000000 !important;
   box-sizing: border-box !important;
 }
 
@@ -5696,21 +5764,30 @@ p {
 }
 
 .mg-badge-square {
-  background: #0B0B0B !important;
-  color: #FF5500 !important;
+  background: #38BDF8 !important;
+  color: #000000 !important;
   font-family: var(--mg-pixel) !important;
   font-size: 8.5px !important;
   font-weight: 700 !important;
   padding: 2.5px 5.5px !important;
   border-radius: 3px !important;
   line-height: 1 !important;
+  border: 1px solid #000000 !important;
+}
+
+.mg-case-header:nth-child(1) .mg-badge-square {
+  background: #38BDF8 !important;
+}
+
+.mg-case-row-third:nth-child(3) .mg-badge-square {
+  background: #F97316 !important;
 }
 
 .mg-case-label {
   font-family: var(--mg-pixel) !important;
   font-size: 8.5px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #1E293B !important;
   letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
 }
@@ -5728,24 +5805,24 @@ p {
   font-family: var(--mg-sans) !important;
   font-size: 14.5px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #000000 !important;
 }
 
 .mg-case-val.is-classified {
   font-family: var(--mg-pixel) !important;
   font-size: 9px !important;
-  color: #8A7A70 !important;
+  color: #64748B !important;
   letter-spacing: 0.04em !important;
 }
 
 .mg-case-val.is-revealed {
-  color: #0B0B0B !important;
+  color: #000000 !important;
 }
 
 .mg-case-pill-green {
-  border: 1.5px solid #0D8036 !important;
-  color: #0D8036 !important;
-  background: rgba(56, 239, 125, 0.12) !important;
+  border: 1.5px solid #16A34A !important;
+  color: #16A34A !important;
+  background: #DCFCE7 !important;
   font-family: var(--mg-pixel) !important;
   font-size: 7.5px !important;
   font-weight: 700 !important;
@@ -5762,16 +5839,16 @@ p {
 }
 
 .mg-case-genre-pill {
-  background: rgba(255, 85, 0, 0.12) !important;
-  color: #0B0B0B !important;
-  border: 1px solid #FF5500 !important;
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  border: 1px solid #3B82F6 !important;
   border-radius: 4px !important;
   padding: 2px 7px !important;
   font-size: 12px !important;
   font-weight: 600 !important;
 }
 
-/* ── Clues Capsules (Dashed Warm Cream Containers) ── */
+/* ── Clues Capsules (Crisp White with Dashed Black Borders) ── */
 .mg-clues-section {
   display: flex !important;
   flex-direction: column !important;
@@ -5786,18 +5863,19 @@ p {
   display: flex !important;
   flex-direction: column !important;
   gap: 2px !important;
-  background: rgba(253, 227, 207, 0.88) !important;
-  border: 2px dashed #0B0B0B !important;
-  border-radius: 12px !important;
-  padding: 8px 18px !important;
-  color: #0B0B0B !important;
+  background: #F8FAFC !important;
+  border: 2px dashed #000000 !important;
+  border-radius: 9999px !important;
+  padding: 8px 24px !important;
+  color: #000000 !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25) !important;
 }
 
 .mg-clue-badge {
   font-family: var(--mg-pixel) !important;
-  font-size: 9.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #000000 !important;
   letter-spacing: 0.05em !important;
 }
 
@@ -5806,10 +5884,10 @@ p {
   font-family: var(--mg-sans) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
-  color: #0B0B0B !important;
+  color: #1E293B !important;
 }
 
-/* ── Radar Log Section (Guess History) ── */
+/* ── Radar Log Section (Black Header + Glowing Dot + Proximity Cyan) ── */
 .mg-history-section {
   width: 100% !important;
   display: flex !important;
@@ -5820,14 +5898,15 @@ p {
 }
 
 .mg-history-header {
-  background: #0B0B0B !important;
-  border-radius: 10px !important;
+  background: #0B0F19 !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 8px 8px 0 0 !important;
   padding: 10px 16px !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  color: #FFFDF8 !important;
-  box-shadow: 3px 3px 0 rgba(11, 11, 11, 0.3) !important;
+  color: #FFFFFF !important;
+  box-shadow: 3px 3px 0 #000000 !important;
 }
 
 .mg-history-header-left {
@@ -5839,17 +5918,17 @@ p {
 .mg-history-radar-dot {
   width: 8px !important;
   height: 8px !important;
-  background: #38EF7D !important;
+  background: #22C55E !important;
   border-radius: 50% !important;
   display: inline-block !important;
-  box-shadow: 0 0 8px #38EF7D !important;
+  box-shadow: 0 0 8px #22C55E !important;
 }
 
 .mg-history-title {
   font-family: var(--mg-pixel) !important;
   font-size: 11px !important;
   font-weight: 700 !important;
-  color: #FFFDF8 !important;
+  color: #E2E8F0 !important;
   letter-spacing: 0.05em !important;
 }
 
@@ -5861,14 +5940,15 @@ p {
 
 .mg-history-top-score {
   font-family: var(--mg-pixel) !important;
-  font-size: 9px !important;
+  font-size: 9.5px !important;
   font-weight: 700 !important;
-  color: #FF5500 !important;
+  color: #94A3B8 !important;
   letter-spacing: 0.04em !important;
 }
 
 .mg-proximity-cyan {
-  color: #38EF7D !important;
+  color: #38BDF8 !important;
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.6) !important;
 }
 
 .mg-history-list {
@@ -5877,14 +5957,14 @@ p {
   gap: 8px !important;
 }
 
-/* ── Guess Card (Crisp White Card with Dark Ink Border & Shadows) ── */
+/* ── Guess Card (Crisp White Card with Solid Black Border & Shadows) ── */
 .mg-guess-card {
   background: #FFFFFF !important;
-  border: 2.5px solid #0B0B0B !important;
-  border-radius: 10px !important;
-  box-shadow: 3px 3px 0 #0B0B0B !important;
+  border: 2px solid #000000 !important;
+  border-radius: 8px !important;
+  box-shadow: 2.5px 2.5px 0 #000000 !important;
   overflow: hidden !important;
-  transition: all 0.15s ease !important;
+  transition: all 0.12s ease !important;
 }
 
 .mg-guess-card-top {
@@ -5906,23 +5986,23 @@ p {
 
 .mg-guess-index {
   font-family: var(--mg-pixel) !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
-  border: 1.5px solid #0B0B0B !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
   border-radius: 4px !important;
   padding: 3px 6px !important;
-  background: #FDE3CF !important;
+  background: #F1F5F9 !important;
 }
 
 .mg-guess-thumb-wrap {
-  width: 34px !important;
-  height: 46px !important;
-  border: 2px solid #0B0B0B !important;
+  width: 36px !important;
+  height: 50px !important;
+  border: 1.5px solid #000000 !important;
   border-radius: 4px !important;
   overflow: hidden !important;
   flex-shrink: 0 !important;
-  background: #0B0B0B !important;
+  background: #000000 !important;
 }
 
 .mg-guess-thumb {
@@ -5950,7 +6030,7 @@ p {
   font-family: var(--mg-sans) !important;
   font-size: 15px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
+  color: #000000 !important;
   white-space: nowrap !important;
 }
 
@@ -5971,41 +6051,42 @@ p {
 .mg-warmth-pill.is-cold {
   background: #E0F2FE !important;
   color: #0369A1 !important;
-  border: 1px solid #0284C7 !important;
+  border: 1.5px solid #0284C7 !important;
 }
 
 .mg-warmth-pill.is-warm {
   background: #FEF3C7 !important;
   color: #B45309 !important;
-  border: 1px solid #D97706 !important;
+  border: 1.5px solid #D97706 !important;
 }
 
 .mg-warmth-pill.is-hot {
   background: #FFEDD5 !important;
   color: #C2410C !important;
-  border: 1px solid #EA580C !important;
+  border: 1.5px solid #EA580C !important;
 }
 
 .mg-warmth-pill.is-volcanic {
   background: #FEE2E2 !important;
   color: #B91C1C !important;
-  border: 1px solid #DC2626 !important;
+  border: 1.5px solid #DC2626 !important;
 }
 
 .mg-warmth-pill.is-exact {
   background: #DCFCE7 !important;
   color: #15803D !important;
-  border: 1px solid #16A34A !important;
+  border: 1.5px solid #16A34A !important;
 }
 
 .mg-best-tag {
-  background: #D32F2F !important;
+  background: #DC2626 !important;
   color: #FFFFFF !important;
   font-family: var(--mg-pixel) !important;
   font-size: 8px !important;
   font-weight: 700 !important;
   padding: 2.5px 7px !important;
   border-radius: 4px !important;
+  border: 1px solid #991B1B !important;
 }
 
 .mg-guess-clue-bar {
@@ -6027,28 +6108,28 @@ p {
 }
 
 .mg-chip-year {
-  background: rgba(56, 239, 125, 0.15) !important;
-  border: 1px solid #0D8036 !important;
-  color: #0D8036 !important;
+  background: #DCFCE7 !important;
+  border: 1px solid #16A34A !important;
+  color: #15803D !important;
 }
 
 .mg-chip-year.is-match {
-  background: #0D8036 !important;
+  background: #16A34A !important;
   color: #FFFFFF !important;
 }
 
 .mg-chip-lang {
-  background: rgba(33, 150, 243, 0.12) !important;
-  border: 1px solid #1976D2 !important;
-  color: #0D47A1 !important;
+  background: #EFF6FF !important;
+  border: 1px solid #2563EB !important;
+  color: #1E40AF !important;
 }
 
 .mg-chip-director,
 .mg-chip-cast,
 .mg-chip-genre {
-  background: rgba(11, 11, 11, 0.08) !important;
-  border: 1px solid #0B0B0B !important;
-  color: #0B0B0B !important;
+  background: #F1F5F9 !important;
+  border: 1px solid #64748B !important;
+  color: #0F172A !important;
 }
 
 .mg-guess-top-right {
@@ -6058,13 +6139,13 @@ p {
   flex-shrink: 0 !important;
 }
 
-/* 10-Segment Proximity LED Bar */
+/* 10-Segment Proximity LED Meter */
 .mg-proximity-bar {
   display: flex !important;
   align-items: center !important;
   gap: 2px !important;
-  background: #0B0B0B !important;
-  border: 2px solid #0B0B0B !important;
+  background: #000000 !important;
+  border: 2px solid #000000 !important;
   border-radius: 4px !important;
   padding: 3px !important;
 }
@@ -6072,33 +6153,33 @@ p {
 .mg-proximity-seg {
   width: 4px !important;
   height: 16px !important;
-  background: #231E1B !important;
+  background: #334155 !important;
   border-radius: 1px !important;
 }
 
 .mg-proximity-seg.is-filled.is-cold {
   background: #38BDF8 !important;
-  box-shadow: 0 0 4px #38BDF8 !important;
+  box-shadow: 0 0 6px #38BDF8 !important;
 }
 
 .mg-proximity-seg.is-filled.is-warm {
   background: #FBBF24 !important;
-  box-shadow: 0 0 4px #FBBF24 !important;
+  box-shadow: 0 0 6px #FBBF24 !important;
 }
 
 .mg-proximity-seg.is-filled.is-hot {
   background: #FB923C !important;
-  box-shadow: 0 0 4px #FB923C !important;
+  box-shadow: 0 0 6px #FB923C !important;
 }
 
 .mg-proximity-seg.is-filled.is-volcanic {
   background: #F87171 !important;
-  box-shadow: 0 0 4px #F87171 !important;
+  box-shadow: 0 0 6px #F87171 !important;
 }
 
 .mg-proximity-seg.is-filled.is-exact {
-  background: #34D399 !important;
-  box-shadow: 0 0 6px #34D399 !important;
+  background: #22C55E !important;
+  box-shadow: 0 0 8px #22C55E !important;
 }
 
 .mg-guess-score {
@@ -6107,48 +6188,69 @@ p {
   font-weight: 700 !important;
   min-width: 42px !important;
   text-align: right !important;
-  color: #0B0B0B !important;
+  color: #000000 !important;
+}
+
+.mg-guess-score.is-cold {
+  color: #0284C7 !important;
+}
+
+.mg-guess-score.is-warm {
+  color: #D97706 !important;
+}
+
+.mg-guess-score.is-hot {
+  color: #EA580C !important;
+}
+
+.mg-guess-score.is-volcanic {
+  color: #DC2626 !important;
+}
+
+.mg-guess-score.is-exact {
+  color: #16A34A !important;
 }
 
 .mg-guess-expand-pill {
   font-family: var(--mg-pixel) !important;
   font-size: 9px !important;
   font-weight: 700 !important;
-  color: #0B0B0B !important;
-  background: #FDE3CF !important;
-  border: 1.5px solid #0B0B0B !important;
+  color: #000000 !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #000000 !important;
   border-radius: 4px !important;
   padding: 4px 8px !important;
   letter-spacing: 0.04em !important;
   cursor: pointer !important;
+  box-shadow: 1.5px 1.5px 0 #000000 !important;
   transition: all 0.1s !important;
 }
 
 .mg-guess-expand-pill:hover {
-  background: #0B0B0B !important;
-  color: #FF5500 !important;
+  background: #F1F5F9 !important;
 }
 
-/* ── Bottom Softkey Bar ── */
+/* ── Bottom Softkey Bar (Dark Navy with White Labels & Yellow Streak Pill) ── */
 .mg-softkey-bar {
-  background: #0B0B0B !important;
-  border-top: 2px solid rgba(255, 235, 220, 0.2) !important;
+  background: #0B0F19 !important;
+  border: 2.5px solid #000000 !important;
   margin-top: 14px !important;
-  padding: 10px 18px !important;
-  border-radius: 0 0 24px 24px !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
   position: relative !important;
   z-index: 3 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
 }
 
 .mg-softkey-btn {
   background: transparent !important;
-  color: #FDE3CF !important;
+  color: #FFFFFF !important;
   border: none !important;
   font-family: var(--mg-pixel) !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.05em !important;
   cursor: pointer !important;
@@ -6157,30 +6259,31 @@ p {
 }
 
 .mg-softkey-btn:hover:not(:disabled) {
-  color: #FF5500 !important;
+  color: #FBBF24 !important;
 }
 
 .mg-softkey-streak {
-  background: #141210 !important;
-  border: 2px solid #FF5500 !important;
-  border-radius: 999px !important;
+  background: #FBBF24 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 9999px !important;
   padding: 6px 18px !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
   cursor: pointer !important;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+  transition: transform 0.1s !important;
 }
 
 .mg-softkey-streak:hover {
-  background: #1E1B18 !important;
+  background: #FCD34D !important;
 }
 
 .mg-softkey-streak-text {
   font-family: var(--mg-pixel) !important;
-  font-size: 9.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
-  color: #FF5500 !important;
+  color: #000000 !important;
   letter-spacing: 0.05em !important;
 }
 
@@ -6194,7 +6297,7 @@ p {
 .mg-streak-bars i {
   display: block !important;
   width: 2.5px !important;
-  background: #FF5500 !important;
+  background: #000000 !important;
 }
 
 .mg-streak-bars i:nth-child(1) { height: 4px !important; }

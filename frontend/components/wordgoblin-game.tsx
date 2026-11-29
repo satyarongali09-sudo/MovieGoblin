@@ -1297,6 +1297,37 @@ export function WordGoblinGame() {
         {/* Physical Curved Black Bezel Framing the CRT Display */}
         <div className="mg-console-frame">
           <div className={pulse ? "mg-screen mg-screen-pulse" : "mg-screen"}>
+            {/* ── 8-Bit Nintendo CRT Scenery (Pixel Clouds, Green Hills & Brick Ground) ── */}
+            <div className="mg-crt-scenery" aria-hidden="true">
+              <svg className="mg-scenery-cloud mg-cloud-left" width="88" height="44" viewBox="0 0 64 32" fill="none">
+                <path d="M16 8h32v8h8v8h8v8H0v-8h8V16h8V8z" fill="#FFFFFF" />
+                <path d="M8 24h48v8H8v-8z" fill="#DCE7FD" />
+                <path d="M16 8h32v4H16V8zm-8 8h8v4H8v-4zm48 0h8v4h-8v-4z" fill="rgba(0,0,0,0.12)" />
+              </svg>
+              <svg className="mg-scenery-cloud mg-cloud-right" width="88" height="44" viewBox="0 0 64 32" fill="none">
+                <path d="M16 8h32v8h8v8h8v8H0v-8h8V16h8V8z" fill="#FFFFFF" />
+                <path d="M8 24h48v8H8v-8z" fill="#DCE7FD" />
+                <path d="M16 8h32v4H16V8zm-8 8h8v4H8v-4zm48 0h8v4h-8v-4z" fill="rgba(0,0,0,0.12)" />
+              </svg>
+              <svg className="mg-scenery-hill mg-hill-left" width="160" height="110" viewBox="0 0 80 55" fill="none">
+                <polygon points="40,0 80,55 0,55" fill="#00A800" />
+                <polygon points="40,0 45,7 35,7" fill="#008800" />
+                <circle cx="28" cy="30" r="8" fill="#008000" />
+                <circle cx="52" cy="30" r="8" fill="#008000" />
+                <circle cx="40" cy="18" r="7" fill="#00C000" />
+                <polygon points="40,0 80,55 0,55" stroke="#000000" strokeWidth="2.5" fill="none" />
+              </svg>
+              <svg className="mg-scenery-hill mg-hill-right" width="160" height="110" viewBox="0 0 80 55" fill="none">
+                <polygon points="40,0 80,55 0,55" fill="#00A800" />
+                <polygon points="40,0 45,7 35,7" fill="#008800" />
+                <circle cx="28" cy="30" r="8" fill="#008000" />
+                <circle cx="52" cy="30" r="8" fill="#008000" />
+                <circle cx="40" cy="18" r="7" fill="#00C000" />
+                <polygon points="40,0 80,55 0,55" stroke="#000000" strokeWidth="2.5" fill="none" />
+              </svg>
+              <div className="mg-scenery-ground" />
+            </div>
+
             <div className="mg-screen-inner">
               {/* ── Retro Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */}
               <header className="mg-screen-topbar">
@@ -2044,7 +2075,7 @@ export function WordGoblinGame() {
                       <i className="is-lit" />
                     </span>
                     <span className="mg-softkey-streak-text">
-                      STREAM: ID - {stats.won} SOLVED
+                      STREAK: {stats.currentStreak} - {stats.won} SOLVED
                     </span>
                   </button>
                   <button
