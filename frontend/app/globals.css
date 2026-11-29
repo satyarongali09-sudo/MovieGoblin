@@ -5369,21 +5369,27 @@ body {
   flex: 1 !important;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
   width: 100% !important;
-  max-width: 1260px !important;
+  max-width: 1060px !important;
+  min-height: calc(100vh - clamp(28px, 4vh, 44px)) !important;
   margin: 0 auto !important;
 }
 
-/* ── Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */
+/* ── Top Status Bar: Signal + Brand + *AURA | Date + Battery (Frosted Glass Pill) ── */
 .mg-screen-topbar {
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
   gap: 16px !important;
-  padding: 0 4px 10px !important;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.25) !important;
+  padding: 6px 14px !important;
+  background: rgba(0, 0, 0, 0.22) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
 }
 
 .mg-status-left,
@@ -5595,12 +5601,14 @@ body {
   border-color: #000000 !important;
 }
 
-/* ── CASE FILE BAR (Midnight Header with Yellow Title & Badges) ── */
+/* ── CASE FILE BAR (Midnight Frosted Header with Yellow Title & Badges) ── */
 .mg-casefile-section {
   width: 100% !important;
   border-radius: 8px !important;
   border: 2px solid #000000 !important;
-  background: #0B0F19 !important;
+  background: rgba(11, 15, 25, 0.88) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   box-shadow: 2.5px 2.5px 0 #000000 !important;
   overflow: hidden !important;
   position: relative !important;
@@ -5609,11 +5617,13 @@ body {
 
 .mg-casefile-bar {
   width: 100% !important;
-  background: #0B0F19 !important;
+  background: rgba(11, 15, 25, 0.88) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   color: #FFFFFF !important;
   border: 0 !important;
-  padding: 5px 12px !important;
-  min-height: 34px !important;
+  padding: 6px 14px !important;
+  min-height: 36px !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
@@ -5624,7 +5634,7 @@ body {
 }
 
 .mg-casefile-bar:hover {
-  background: #111827 !important;
+  background: rgba(17, 24, 39, 0.95) !important;
 }
 
 .mg-casefile-bar.is-open {
@@ -5700,9 +5710,11 @@ body {
   letter-spacing: 0.04em !important;
 }
 
-/* ── Classified Dossier Board Surface (Light Grey Board with Royal Blue Top Strip) ── */
+/* ── Classified Dossier Board Surface (Frosted Light Board with Royal Blue Top Strip) ── */
 .mg-casefile-drawer {
-  background: #F1F5F9 !important;
+  background: rgba(241, 245, 249, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   color: #000000 !important;
   padding: 0 0 8px 0 !important;
 }
@@ -5866,60 +5878,71 @@ body {
   font-weight: 600 !important;
 }
 
-/* ── Clues Section: Compact 2-Column Responsive Grid ── */
+/* ── Clues Section: Responsive Retro Dispatch Cards (Zero Truncation) ── */
 .mg-clues-section {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
-  gap: 5px !important;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+  gap: 8px !important;
   width: 100% !important;
-  margin-top: 2px !important;
+  margin-top: 4px !important;
   position: relative !important;
   z-index: 3 !important;
-  max-height: 120px !important;
+  max-height: 180px !important;
   overflow-y: auto !important;
-  padding-right: 2px !important;
+  padding: 2px 4px 4px 2px !important;
 }
 
 .mg-clue-item {
   display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 8px !important;
-  background: rgba(255, 255, 255, 0.95) !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   border: 1.5px solid #000000 !important;
-  border-radius: 5px !important;
-  padding: 4px 8px !important;
-  min-height: 26px !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  min-height: 48px !important;
   box-sizing: border-box !important;
-  box-shadow: 1.5px 1.5px 0 #000000 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+  transition: transform 0.1s ease !important;
+}
+
+.mg-clue-item-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
 }
 
 .mg-clue-badge {
   font-family: var(--mg-pixel) !important;
-  font-size: 7.5px !important;
+  font-size: 8px !important;
   font-weight: 700 !important;
   color: #FFFFFF !important;
   background: #000000 !important;
-  border-radius: 3px !important;
-  padding: 2px 5px !important;
-  letter-spacing: 0.04em !important;
+  border-radius: 4px !important;
+  padding: 2.5px 6px !important;
+  letter-spacing: 0.05em !important;
   white-space: nowrap !important;
-  flex-shrink: 0 !important;
+  display: inline-block !important;
 }
 
 .mg-clue-body {
   margin: 0 !important;
   font-family: var(--mg-sans) !important;
-  font-size: 11px !important;
+  font-size: 12.5px !important;
   font-weight: 600 !important;
   color: #0F172A !important;
-  line-height: 1.25 !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
+  line-height: 1.38 !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  word-break: break-word !important;
 }
 
-/* ── Radar Log Section (Black Header + Glowing Dot + Proximity Cyan) ── */
+/* ── Radar Log Section (Translucent Midnight Header + Glowing Dot + Proximity Cyan) ── */
 .mg-history-section {
   width: 100% !important;
   display: flex !important;
@@ -5930,10 +5953,12 @@ body {
 }
 
 .mg-history-header {
-  background: #0B0F19 !important;
+  background: rgba(11, 15, 25, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   border: 2px solid #000000 !important;
-  border-radius: 6px 6px 0 0 !important;
-  padding: 5px 12px !important;
+  border-radius: 8px 8px 0 0 !important;
+  padding: 6px 14px !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
@@ -5986,17 +6011,19 @@ body {
 .mg-history-list {
   display: flex !important;
   flex-direction: column !important;
-  gap: 4px !important;
-  max-height: clamp(130px, 20vh, 220px) !important;
+  gap: 5px !important;
+  max-height: clamp(150px, 25vh, 280px) !important;
   overflow-y: auto !important;
   padding-right: 2px !important;
 }
 
-/* ── Guess Card (Crisp White Card with Solid Black Border & Shadows) ── */
+/* ── Guess Card (Frosted White Card with Solid Black Border & Shadows) ── */
 .mg-guess-card {
-  background: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   border: 1.5px solid #000000 !important;
-  border-radius: 6px !important;
+  border-radius: 8px !important;
   box-shadow: 2px 2px 0 #000000 !important;
   overflow: hidden !important;
   transition: all 0.12s ease !important;
@@ -6006,10 +6033,10 @@ body {
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  padding: 4px 10px !important;
+  padding: 5px 12px !important;
   gap: 10px !important;
   cursor: pointer !important;
-  min-height: 34px !important;
+  min-height: 38px !important;
 }
 
 .mg-guess-top-left {
@@ -6266,19 +6293,21 @@ body {
   background: #F1F5F9 !important;
 }
 
-/* ── Bottom Softkey Bar (Dark Navy with White Labels & Yellow Streak Pill) ── */
+/* ── Bottom Softkey Bar (Frosted Dark Glass with Golden Streak Pill) ── */
 .mg-softkey-bar {
-  background: #0B0F19 !important;
+  background: rgba(11, 15, 25, 0.72) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
   border: 2px solid #000000 !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 2px 2px 0 #000000 !important;
+  border-radius: 10px !important;
   margin-top: auto !important;
-  padding: 6px 14px !important;
-  border-radius: 6px !important;
+  padding: 8px 18px !important;
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
   position: relative !important;
-  z-index: 3 !important;
-  box-shadow: 2px 2px 0 #000000 !important;
+  z-index: 5 !important;
 }
 
 .mg-softkey-btn {
@@ -6286,16 +6315,21 @@ body {
   color: #FFFFFF !important;
   border: none !important;
   font-family: var(--mg-pixel) !important;
-  font-size: 9.5px !important;
+  font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.05em !important;
   cursor: pointer !important;
-  padding: 4px 10px !important;
-  transition: opacity 0.12s, color 0.12s !important;
+  padding: 6px 12px !important;
+  border-radius: 6px !important;
+  transition: all 0.12s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 36px !important;
 }
 
 .mg-softkey-btn:hover:not(:disabled) {
   color: #FBBF24 !important;
+  background: rgba(255, 255, 255, 0.1) !important;
 }
 
 .mg-softkey-streak {
@@ -6309,6 +6343,7 @@ body {
   cursor: pointer !important;
   box-shadow: 2px 2px 0 #000000 !important;
   transition: transform 0.1s !important;
+  min-height: 36px !important;
 }
 
 .mg-softkey-streak:hover {
@@ -6340,3 +6375,265 @@ body {
 .mg-streak-bars i:nth-child(2) { height: 6px !important; }
 .mg-streak-bars i:nth-child(3) { height: 8px !important; }
 .mg-streak-bars i:nth-child(4) { height: 10px !important; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE & TABLET RESPONSIVE OVERRIDES FOR CRT CONSOLE
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .mg-screen {
+    padding: 10px 10px 14px !important;
+    min-height: 100dvh !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    border-radius: 16px !important;
+    border: 2px solid #000000 !important;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .mg-crt-scoop-bezel {
+    display: none !important;
+  }
+
+  .mg-screen-inner {
+    max-width: 100% !important;
+    gap: 8px !important;
+    min-height: calc(100dvh - 24px) !important;
+  }
+
+  .mg-screen-topbar {
+    padding: 5px 8px !important;
+    gap: 8px !important;
+  }
+
+  .mg-logo-text {
+    font-size: 13px !important;
+  }
+
+  .mg-hero {
+    padding: 2px 4px !important;
+  }
+
+  .mg-heading {
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  .mg-input {
+    height: 42px !important;
+    font-size: 14px !important;
+    padding: 0 12px !important;
+  }
+
+  .mg-btn-guess {
+    height: 42px !important;
+    padding: 0 14px !important;
+    font-size: 11px !important;
+  }
+
+  .mg-btn-dots {
+    width: 38px !important;
+    height: 42px !important;
+  }
+
+  .mg-casefile-bar {
+    padding: 5px 10px !important;
+    min-height: 34px !important;
+  }
+
+  .mg-casefile-bar-title {
+    font-size: 10px !important;
+  }
+
+  .mg-casefile-bar-badge {
+    font-size: 7px !important;
+  }
+
+  .mg-case-row-third,
+  .mg-case-row-cast,
+  .mg-case-row-genre {
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+  }
+
+  .mg-clues-section {
+    grid-template-columns: 1fr !important;
+    max-height: 160px !important;
+    gap: 6px !important;
+  }
+
+  .mg-clue-item {
+    min-height: 44px !important;
+    padding: 6px 10px !important;
+  }
+
+  .mg-clue-badge {
+    font-size: 7.5px !important;
+  }
+
+  .mg-clue-body {
+    font-size: 12px !important;
+  }
+
+  .mg-history-list {
+    max-height: clamp(140px, 22vh, 220px) !important;
+  }
+
+  .mg-guess-card-top {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+  }
+
+  .mg-guess-top-left {
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .mg-guess-top-right {
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding-top: 4px !important;
+    border-top: 1px dashed rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .mg-guess-title {
+    font-size: 13.5px !important;
+  }
+
+  .mg-softkey-bar {
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    margin-top: 10px !important;
+  }
+
+  .mg-softkey-btn {
+    font-size: 9px !important;
+    padding: 4px 8px !important;
+    min-height: 32px !important;
+  }
+
+  .mg-softkey-streak {
+    padding: 4px 10px !important;
+    min-height: 32px !important;
+  }
+
+  .mg-softkey-streak-text {
+    font-size: 8.5px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mg-screen {
+    padding: 8px 8px 12px !important;
+    border-radius: 12px !important;
+  }
+
+  .mg-screen-topbar {
+    padding: 4px 6px !important;
+  }
+
+  .mg-status-left svg:first-child {
+    display: none !important;
+  }
+
+  .mg-logo-text {
+    font-size: 11px !important;
+  }
+
+  .mg-aura-pill {
+    padding: 1.5px 5px !important;
+    font-size: 7px !important;
+  }
+
+  .mg-date-text {
+    font-size: 9px !important;
+  }
+
+  .mg-heading {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  .mg-input {
+    height: 38px !important;
+    font-size: 13px !important;
+    padding: 0 10px !important;
+  }
+
+  .mg-btn-guess {
+    height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 10px !important;
+  }
+
+  .mg-btn-dots {
+    width: 34px !important;
+    height: 38px !important;
+    font-size: 13px !important;
+  }
+
+  .mg-casefile-bar {
+    padding: 4px 8px !important;
+    min-height: 30px !important;
+  }
+
+  .mg-casefile-bar-title {
+    font-size: 9px !important;
+  }
+
+  .mg-casefile-bar-badge {
+    font-size: 6.5px !important;
+    padding: 1.5px 4px !important;
+  }
+
+  .mg-casefile-bar-action {
+    font-size: 7px !important;
+  }
+
+  .mg-clues-section {
+    max-height: 130px !important;
+  }
+
+  .mg-clue-badge {
+    font-size: 7px !important;
+  }
+
+  .mg-clue-body {
+    font-size: 11px !important;
+  }
+
+  .mg-guess-index {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+
+  .mg-guess-thumb-wrap {
+    width: 26px !important;
+    height: 36px !important;
+  }
+
+  .mg-guess-title {
+    font-size: 12.5px !important;
+  }
+
+  .mg-softkey-bar {
+    padding: 4px 6px !important;
+  }
+
+  .mg-softkey-btn {
+    font-size: 7.5px !important;
+    padding: 4px 6px !important;
+  }
+
+  .mg-softkey-streak {
+    padding: 3px 8px !important;
+  }
+
+  .mg-softkey-streak-text {
+    font-size: 7.5px !important;
+  }
+
+  .mg-streak-bars {
+    display: none !important;
+  }
+}
