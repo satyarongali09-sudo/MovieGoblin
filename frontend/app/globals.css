@@ -5264,9 +5264,13 @@ body {
   flex: 1 !important;
 }
 
-/* ── Full-Screen Curved Blue CRT Screen (Nintendo 8-bit Sky with Colorful Refraction Edges) ── */
+/* ── Full-Screen Curved Blue CRT Screen (Pixel-Art Meadow Background with Colorful Refraction Edges) ── */
 .mg-screen {
-  background: radial-gradient(circle at 50% 35%, #6da1fc 0%, #5c94fc 65%, #467fe6 100%) !important;
+  background-color: #5c94fc !important;
+  background-image: url('/images/screen-bg.jpg') !important;
+  background-position: center bottom !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
   color: #000000 !important;
   border-radius: 28px !important;
   border: 3.5px solid #000000 !important;
@@ -5325,70 +5329,6 @@ body {
   border-radius: 24px 24px 0 0 !important;
 }
 
-/* 8-Bit Nintendo CRT Scenery (Clouds, Hills, Ground) */
-.mg-crt-scenery {
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-  z-index: 1 !important;
-  overflow: hidden !important;
-}
-
-.mg-scenery-cloud {
-  position: absolute !important;
-  z-index: 1 !important;
-  opacity: 0.95 !important;
-  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.25)) !important;
-}
-
-.mg-cloud-left {
-  top: 86px !important;
-  left: 18px !important;
-}
-
-.mg-cloud-right {
-  top: 86px !important;
-  right: 18px !important;
-}
-
-.mg-scenery-hill {
-  position: absolute !important;
-  bottom: 0 !important;
-  z-index: 1 !important;
-  filter: drop-shadow(2px 0 0 #000) !important;
-}
-
-.mg-hill-left {
-  left: -15px !important;
-}
-
-.mg-hill-right {
-  right: -15px !important;
-}
-
-.mg-scenery-ground {
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 28px !important;
-  background: repeating-linear-gradient(
-    90deg,
-    #d05820 0px,
-    #d05820 16px,
-    #983c10 16px,
-    #983c10 18px
-  ),
-  repeating-linear-gradient(
-    0deg,
-    #d05820 0px,
-    #d05820 8px,
-    #983c10 8px,
-    #983c10 10px
-  ) !important;
-  border-top: 3px solid #000000 !important;
-  z-index: 1 !important;
-}
 
 /* Centered UI Deck Inside the Full-Screen Display */
 .mg-screen-inner {
