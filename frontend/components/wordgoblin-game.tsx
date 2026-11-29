@@ -1296,6 +1296,15 @@ export function WordGoblinGame() {
       <main className="mg-main">
         {/* Physical Curved Black Bezel Framing the CRT Display */}
         <div className="mg-console-frame">
+          {/* SVG Definitions for CRT Barrel/Scoop Clip Path */}
+          <svg width="0" height="0" className="mg-crt-svg-defs" aria-hidden="true">
+            <defs>
+              <clipPath id="mg-crt-scoop-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.0540 0.0320 Q 0.5000 -0.0160 0.9460 0.0320 Q 0.9700 0.0320 0.9700 0.0560 Q 1.0140 0.5000 0.9700 0.9440 Q 0.9700 0.9680 0.9460 0.9680 Q 0.5000 1.0160 0.0540 0.9680 Q 0.0300 0.9680 0.0300 0.9440 Q -0.0140 0.5000 0.0300 0.0560 Q 0.0300 0.0320 0.0540 0.0320 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+
           <div className={pulse ? "mg-screen mg-screen-pulse" : "mg-screen"}>
             <div className="mg-screen-inner">
               {/* ── Retro Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */}
@@ -2058,6 +2067,37 @@ export function WordGoblinGame() {
                 </footer>
               </div>
             </div>
+
+            {/* Authentic 4-Sided Curved CRT Television Bezel Overlay */}
+            <svg
+              className="mg-crt-scoop-bezel"
+              viewBox="0 0 1000 1000"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {/* Outer TV cabinet bevel framing that covers the area outside the scooped CRT curve */}
+              <path
+                fillRule="evenodd"
+                d="M 0 0 L 1000 0 L 1000 1000 L 0 1000 Z M 54 32 Q 500 -16 946 32 Q 970 32 970 56 Q 1014 500 970 944 Q 970 968 946 968 Q 500 1016 54 968 Q 30 968 30 944 Q -14 500 30 56 Q 30 32 54 32 Z"
+                fill="#0d0d12"
+              />
+              {/* Deep Black CRT Physical Bulb Contour Border (Curved along all 4 sides) */}
+              <path
+                d="M 54 32 Q 500 -16 946 32 Q 970 32 970 56 Q 1014 500 970 944 Q 970 968 946 968 Q 500 1016 54 968 Q 30 968 30 944 Q -14 500 30 56 Q 30 32 54 32 Z"
+                fill="none"
+                stroke="#000000"
+                strokeWidth="5"
+                vectorEffect="non-scaling-stroke"
+              />
+              {/* Inner Chromatic Refraction / Phosphor Glow Line along the 4-sided curve */}
+              <path
+                d="M 54 32 Q 500 -16 946 32 Q 970 32 970 56 Q 1014 500 970 944 Q 970 968 946 968 Q 500 1016 54 968 Q 30 968 30 944 Q -14 500 30 56 Q 30 32 54 32 Z"
+                fill="none"
+                stroke="rgba(92, 148, 252, 0.45)"
+                strokeWidth="2.5"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
           </div>
       </main>
 

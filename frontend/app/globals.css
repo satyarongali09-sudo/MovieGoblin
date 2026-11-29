@@ -5254,7 +5254,7 @@ body {
   min-height: 100vh !important;
   box-sizing: border-box !important;
   position: relative !important;
-  padding: 8px 12px 12px !important;
+  padding: 0 !important;
   background: radial-gradient(circle at 50% 12%, #222228 0%, #101014 75%, #050507 100%) !important;
   border-radius: 0 !important;
   border: none !important;
@@ -5262,9 +5262,10 @@ body {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
+  overflow: hidden !important;
 }
 
-/* ── Full-Screen Curved Blue CRT Screen (Pixel-Art Meadow Background with Colorful Refraction Edges) ── */
+/* ── Full-Screen Curved Blue CRT Screen (Pixel-Art Meadow Background with Scooped 4-Sided Barrel Curve) ── */
 .mg-screen {
   background-color: #5c94fc !important;
   background-image: url('/images/screen-bg.jpg') !important;
@@ -5272,10 +5273,12 @@ body {
   background-size: cover !important;
   background-repeat: no-repeat !important;
   color: #000000 !important;
-  border-radius: 28px !important;
-  border: 3.5px solid #000000 !important;
-  min-height: calc(100vh - 20px) !important;
-  padding: 14px 20px 16px !important;
+  clip-path: url(#mg-crt-scoop-clip) !important;
+  -webkit-clip-path: url(#mg-crt-scoop-clip) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  min-height: 100vh !important;
+  padding: clamp(20px, 3vh, 34px) clamp(28px, 4.5vw, 64px) clamp(20px, 3vh, 32px) !important;
   display: flex !important;
   flex-direction: column !important;
   position: relative !important;
@@ -5285,12 +5288,27 @@ body {
   overflow: hidden !important;
   flex: 1 !important;
   box-shadow:
-    inset 0 0 50px rgba(0, 0, 0, 0.45),
-    inset 3px 0 8px rgba(255, 60, 120, 0.35),
-    inset -3px 0 8px rgba(0, 220, 255, 0.35),
-    inset 0 3px 8px rgba(80, 255, 120, 0.25),
-    inset 0 -3px 8px rgba(255, 200, 0, 0.25),
-    0 0 20px rgba(0, 0, 0, 0.9) !important;
+    inset 0 0 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 120px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ── SVG Definitions for CRT Clip Path ── */
+.mg-crt-svg-defs {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ── Authentic 4-Sided Curved CRT Television Bezel Overlay ── */
+.mg-crt-scoop-bezel {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
 }
 
 /* Subtle Authentic CRT Raster Scanlines */
@@ -5307,7 +5325,6 @@ body {
     transparent 1px,
     transparent 2.5px
   ) !important;
-  border-radius: 24px !important;
 }
 
 /* Top Glass Glare Reflection */
@@ -5326,7 +5343,6 @@ body {
   ) !important;
   pointer-events: none !important;
   z-index: 9 !important;
-  border-radius: 24px 24px 0 0 !important;
 }
 
 
