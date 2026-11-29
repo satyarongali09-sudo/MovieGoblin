@@ -23,7 +23,7 @@ body {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: #060504;
+  background-color: #0a1030;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -778,25 +778,59 @@ p {
    MOVIEGOBLIN — Retro Hardware Console & 4-Sided Rainbow Barrel-Curved CRT UI
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ── ThreeUI Shader Background Framing & Retro Stage ── */
+.shader-frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shader-frame .threeui-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.retro-pixel-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #0a1030;
+}
+
+.retro-pixel-ui-layer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  pointer-events: auto;
+}
+
 :root {
-  --mg-bg: #100D0B;
-  --mg-bg-deep: #090807;
-  --mg-chassis: #1C1815;
-  --mg-chassis-edge: #2C2520;
-  --mg-chassis-well: #080706;
-  --mg-screen: #FF5500;
-  --mg-screen-hi: #FF6E1F;
-  --mg-screen-dim: #E04B00;
-  --mg-ink: #0B0B0B;
-  --mg-cream: #FDE3CF;
-  --mg-brown: #5A2216;
+  --mg-bg: transparent;
+  --mg-bg-deep: #0a1030;
+  --mg-chassis: #141028;
+  --mg-chassis-edge: #2c3a6e;
+  --mg-chassis-well: rgba(10, 14, 38, 0.85);
+  --mg-screen: rgba(12, 18, 48, 0.84);
+  --mg-screen-hi: rgba(22, 32, 80, 0.92);
+  --mg-screen-dim: rgba(10, 14, 38, 0.88);
+  --mg-ink: #f0f4ff;
+  --mg-cream: #fffce0;
+  --mg-brown: #f8e038;
   --mg-pixel: 'Press Start 2P', monospace;
   --mg-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Base Page — Pitch Black Retro Console Environment */
+/* Base Page — Transparent Console Layer with 8-bit Ground Clearance */
 .mg-container {
-  background-color: #060504;
+  background-color: transparent;
   min-height: 100vh;
   width: 100%;
   max-width: 100vw;
@@ -807,8 +841,8 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 16px 22px;
+  justify-content: flex-start;
+  padding: 24px 20px 140px;
 }
 
 /* Console Main Wrapper — Expanded Desktop Proportion */
@@ -827,24 +861,116 @@ p {
   max-width: 100%;
   box-sizing: border-box;
   position: relative;
-  padding: 18px 20px;
-  background: #141210;
-  border-radius: 48px;
-  border: 3px solid #231E1B;
+  padding: 16px 18px;
+  background: rgba(16, 14, 36, 0.82);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  border-radius: 20px;
+  border: 4px solid #141028;
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.95),
-    0 4px 14px rgba(0, 0, 0, 0.8),
-    inset 0 1px 1px rgba(255, 235, 220, 0.1);
+    0 0 0 2px #384878,
+    0 24px 60px rgba(0, 0, 0, 0.88),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 0 35px rgba(46, 196, 232, 0.18);
+  transition: all 0.25s ease-out;
 }
 
-/* Prominent Orange Console CRT Screen */
+/* 8-bit Title Screen Mode Marquee Bar */
+.mg-title-screen-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(96vw, 980px);
+  padding: 12px 20px;
+  background: rgba(14, 18, 44, 0.88);
+  border: 3px solid #141028;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #5c94fc, 0 12px 30px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  margin-top: auto;
+  margin-bottom: 24px;
+  animation: mg-screen-on 0.25s ease-out;
+}
+
+.mg-title-screen-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mg-title-screen-badge {
+  font-family: var(--mg-pixel);
+  font-size: 10px;
+  color: #141028;
+  background: #f8e038;
+  padding: 4px 8px;
+  border: 2px solid #141028;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.mg-title-screen-text {
+  font-family: var(--mg-pixel);
+  font-size: 9.5px;
+  color: #f0f4ff;
+  letter-spacing: 0.06em;
+}
+
+.mg-btn-resume-console {
+  font-family: var(--mg-pixel);
+  font-size: 10px;
+  color: #141028;
+  background: #38ef7d;
+  border: 2px solid #141028;
+  padding: 7px 14px;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #141028;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mg-btn-resume-console:hover {
+  background: #73f9a7;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #141028;
+}
+
+.mg-btn-arcade-toggle {
+  background: #f8e038;
+  color: #141028;
+  font-family: var(--mg-pixel);
+  font-size: 8.5px;
+  padding: 5px 9px;
+  border: 2px solid #141028;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #141028;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mg-btn-arcade-toggle:hover {
+  background: #fffce0;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #141028;
+}
+
+.mg-btn-arcade-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #141028;
+}
+
+/* Prominent 8-bit Arcade Console CRT Screen */
 .mg-screen {
   background-color: var(--mg-screen);
   color: var(--mg-ink);
-  border-radius: 38px;
-  border: 3px solid #050404;
-  min-height: clamp(540px, 74vh, 760px);
-  padding: 22px 34px 20px;
+  border-radius: 14px;
+  border: 3px solid #141028;
+  min-height: clamp(520px, 70vh, 720px);
+  padding: 20px 28px 18px;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -853,8 +979,10 @@ p {
   box-sizing: border-box;
   overflow-x: hidden;
   box-shadow:
-    inset 0 0 20px rgba(11, 11, 11, 0.15),
-    0 0 24px rgba(255, 85, 0, 0.15);
+    inset 0 0 30px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(92, 148, 252, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background-image: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
   animation: mg-screen-on 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center center;
 }
@@ -881,7 +1009,7 @@ p {
   align-items: center;
   gap: 14px;
   padding-bottom: 14px;
-  border-bottom: 3px solid var(--mg-ink);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .mg-status-left,
@@ -892,7 +1020,7 @@ p {
 }
 
 .mg-pixel-svg {
-  color: var(--mg-ink);
+  color: #5c94fc;
   flex-shrink: 0;
   display: block;
 }
@@ -901,7 +1029,8 @@ p {
   font-family: var(--mg-pixel);
   font-size: 15px;
   font-weight: 400;
-  color: var(--mg-ink);
+  color: #f8e038;
+  text-shadow: 2px 2px 0 #141028;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
@@ -912,9 +1041,9 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  background: var(--mg-ink);
-  color: var(--mg-screen);
-  border: 2.5px solid var(--mg-ink);
+  background: #141028;
+  color: #f8e038;
+  border: 2px solid #5c94fc;
   border-radius: 99px;
   padding: 7px 16px;
   cursor: pointer;
@@ -922,13 +1051,13 @@ p {
   font-size: 10px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  box-shadow: 2px 2px 0 #141028;
   transition: transform 0.1s ease, background-color 0.12s ease, color 0.12s ease;
 }
 
 .mg-streak-pill:hover {
-  background: var(--mg-cream);
-  color: var(--mg-ink);
+  background: #5c94fc;
+  color: #141028;
   transform: translateY(-1px);
 }
 
@@ -942,7 +1071,7 @@ p {
 .mg-streak-bars i {
   display: block;
   width: 3px;
-  background: rgba(255, 85, 0, 0.35);
+  background: rgba(92, 148, 252, 0.35);
 }
 
 .mg-streak-bars i:nth-child(1) {
@@ -956,17 +1085,22 @@ p {
 }
 
 .mg-streak-bars i.is-lit {
-  background: var(--mg-screen);
+  background: #f8e038;
 }
 
 .mg-streak-pill:hover .mg-streak-bars i.is-lit {
-  background: var(--mg-ink);
+  background: #141028;
 }
 
 .mg-date-badge {
   font-family: var(--mg-pixel);
-  font-size: 11px;
-  color: var(--mg-ink);
+  font-size: 10.5px;
+  color: #fffce0;
+  background: rgba(36, 64, 184, 0.7);
+  border: 2px solid #5c94fc;
+  border-radius: 4px;
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0 #141028;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1;
@@ -1908,16 +2042,16 @@ p {
 .mg-input {
   width: 100%;
   height: 54px;
-  background: var(--mg-cream);
-  border: 3px solid var(--mg-ink);
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #141028;
   border-radius: 12px;
   padding: 0 46px 0 18px;
   font-size: 17px;
   font-weight: 700;
   font-family: var(--mg-sans);
-  color: var(--mg-ink);
+  color: #141028;
   outline: none;
-  box-shadow: 4px 4px 0 var(--mg-ink);
+  box-shadow: 4px 4px 0 #141028;
   transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
 }
 
@@ -1929,8 +2063,8 @@ p {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(11, 11, 11, 0.14);
-  color: var(--mg-ink);
+  background: rgba(20, 16, 40, 0.15);
+  color: #141028;
   border: 0;
   display: flex;
   align-items: center;
@@ -1943,20 +2077,21 @@ p {
 }
 
 .mg-input-clear:hover {
-  background: var(--mg-ink);
-  color: var(--mg-cream);
+  background: #141028;
+  color: #fffce0;
 }
 
 .mg-input::placeholder {
-  color: var(--mg-brown);
-  opacity: 0.75;
+  color: #5c6894;
+  opacity: 0.85;
   font-weight: 600;
 }
 
 .mg-input:focus {
-  background: #FFF7F0;
+  background: #ffffff;
   transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--mg-ink);
+  box-shadow: 5px 5px 0 #141028;
+  border-color: #5c94fc;
 }
 
 .mg-input:disabled {
@@ -1967,34 +2102,40 @@ p {
 .mg-btn-guess {
   height: 54px;
   padding: 0 26px;
-  background: var(--mg-ink);
-  color: var(--mg-screen);
+  background: #f8e038;
+  color: #141028;
   font-family: var(--mg-pixel);
   font-size: 12px;
-  border: 3px solid var(--mg-ink);
+  font-weight: 700;
+  border: 3px solid #141028;
   border-radius: 12px;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.35);
+  box-shadow: 4px 4px 0 #141028;
   transition: background-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
   white-space: nowrap;
 }
 
 .mg-btn-guess:hover:not(:disabled) {
-  background: #1E1E1E;
-  color: var(--mg-cream);
+  background: #fffce0;
+  color: #141028;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #141028;
 }
 
 .mg-btn-guess:active:not(:disabled) {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 rgba(11, 11, 11, 0.35);
+  box-shadow: 1px 1px 0 #141028;
 }
 
 .mg-btn-guess:disabled {
-  opacity: 0.45;
+  background: #3e4870;
+  color: #8c98c4;
+  border-color: #242c4c;
+  box-shadow: 2px 2px 0 #141028;
+  opacity: 0.65;
   cursor: not-allowed;
-  box-shadow: none;
 }
 
 /* Three-dot button & Dropdown Menu */
@@ -5040,3 +5181,1023 @@ p {
     padding: 7px 10px;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOVIEGOBLIN — RETRO ORANGE HARDWARE CONSOLE CRT UI (4-SIDED CURVED RAINBOW BEZEL)
+   Preserves the original iconic orange console colors from the past manner:
+   Pitch black chassis (#141210 / #060504), vibrant orange screen (#FF5500),
+   warm cream cards (#FFFDF8 / #FDE3CF), crisp black ink borders (#0B0B0B).
+   Adopts the curved CRT screen form, pixel art, badges, and layout from the reference.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --mg-bg: #100D0B !important;
+  --mg-bg-deep: #060504 !important;
+  --mg-chassis: #141210 !important;
+  --mg-chassis-edge: #231E1B !important;
+  --mg-screen: #FF5500 !important;
+  --mg-screen-hi: #FF6E1F !important;
+  --mg-screen-dim: #E04B00 !important;
+  --mg-ink: #0B0B0B !important;
+  --mg-cream: #FDE3CF !important;
+  --mg-brown: #5A2216 !important;
+  --mg-pixel: 'Press Start 2P', monospace !important;
+  --mg-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Base Page — Pitch Black Retro Console Environment */
+.mg-container {
+  background-color: #060504 !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  color: var(--mg-cream) !important;
+  font-family: var(--mg-sans) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 20px 22px 60px !important;
+}
+
+/* Console Main Wrapper — Expanded Desktop Proportion (No Space Wasting) */
+.mg-main {
+  width: min(96vw, 1340px) !important;
+  max-width: 1340px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* ── Physical Curved Dark Bezel Framing the CRT Screen (4-Sided Rainbow Bezel) ── */
+.mg-console-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  padding: 20px 24px !important;
+  background: #141210 !important;
+  border-radius: 46px !important;
+  border: 4px solid #231E1B !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.96),
+    0 4px 16px rgba(0, 0, 0, 0.85),
+    inset 0 2px 2px rgba(255, 235, 220, 0.12),
+    0 0 40px rgba(255, 85, 0, 0.12) !important;
+}
+
+/* ── Prominent Curved Orange CRT Screen (Rainbow Curvature on All 4 Corners) ── */
+.mg-screen {
+  background: radial-gradient(circle at 50% 30%, #FF6610 0%, #FF5500 70%, #E04800 100%) !important;
+  color: var(--mg-ink) !important;
+  border-radius: 36px !important;
+  border: 3.5px solid #050404 !important;
+  min-height: 680px !important;
+  padding: 18px 26px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  box-shadow:
+    inset 0 0 40px rgba(11, 11, 11, 0.35),
+    0 0 30px rgba(255, 85, 0, 0.3) !important;
+}
+
+/* Subtle CRT Scanlines */
+.mg-screen::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 8 !important;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 1px,
+    transparent 2px
+  ) !important;
+  border-radius: 32px !important;
+}
+
+/* Subtle Glass Reflection */
+.mg-screen::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 35% !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    transparent 100%
+  ) !important;
+  pointer-events: none !important;
+  z-index: 9 !important;
+  border-radius: 32px 32px 0 0 !important;
+}
+
+.mg-screen-inner {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+/* ── Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */
+.mg-screen-topbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 2px 4px 10px !important;
+  border-bottom: 2px solid rgba(11, 11, 11, 0.25) !important;
+}
+
+.mg-status-left,
+.mg-status-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.mg-signal-svg rect {
+  fill: #0B0B0B !important;
+}
+
+.mg-logo-text {
+  font-family: var(--mg-pixel) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  text-shadow: 1px 1px 0 rgba(255, 235, 220, 0.4) !important;
+  line-height: 1 !important;
+}
+
+.mg-aura-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: #0B0B0B !important;
+  color: #FF5500 !important;
+  border: 1.5px solid #0B0B0B !important;
+  border-radius: 999px !important;
+  padding: 2.5px 8px !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  box-shadow: 1.5px 1.5px 0 rgba(11, 11, 11, 0.3) !important;
+}
+
+.mg-aura-star {
+  font-size: 9px !important;
+}
+
+.mg-date-text {
+  font-family: var(--mg-pixel) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  letter-spacing: 0.05em !important;
+  text-shadow: 1px 1px 0 rgba(255, 235, 220, 0.3) !important;
+  white-space: nowrap !important;
+}
+
+.mg-battery-svg rect[stroke] {
+  stroke: #0B0B0B !important;
+}
+
+.mg-battery-svg rect[fill="white"] {
+  fill: #0B0B0B !important;
+}
+
+/* ── Hero Tagline ── */
+.mg-hero {
+  text-align: center !important;
+  padding: 4px 12px 10px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.mg-heading {
+  font-family: var(--mg-pixel) !important;
+  font-size: clamp(14px, 1.85vw, 21px) !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  color: #0B0B0B !important;
+  letter-spacing: 0.04em !important;
+  margin: 0 !important;
+  text-transform: uppercase !important;
+  text-shadow:
+    -0.75px 0 0 rgba(255, 30, 0, 0.42),
+    0.75px 0 0 rgba(0, 150, 255, 0.35),
+    0 1px 0 rgba(253, 227, 207, 0.4) !important;
+}
+
+/* ── Command Deck (Search Bar + Guess + Options Buttons) ── */
+.mg-search-form {
+  width: 100% !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+.mg-search-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.mg-combobox {
+  flex: 1 !important;
+  position: relative !important;
+}
+
+.mg-input {
+  width: 100% !important;
+  height: 50px !important;
+  background: #FFFFFF !important;
+  border: 3px solid #0B0B0B !important;
+  border-radius: 12px !important;
+  padding: 0 18px !important;
+  color: #0B0B0B !important;
+  font-family: var(--mg-sans) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.25) !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: all 0.15s ease !important;
+}
+
+.mg-input::placeholder {
+  color: #6E5F55 !important;
+  font-family: var(--mg-sans) !important;
+  font-weight: 500 !important;
+}
+
+.mg-input:focus {
+  background: #FFF7F0 !important;
+  box-shadow: 5px 5px 0 #0B0B0B !important;
+  transform: translate(-1px, -1px) !important;
+}
+
+.mg-search-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.mg-btn-guess {
+  height: 50px !important;
+  padding: 0 26px !important;
+  background: #0B0B0B !important;
+  border: 3px solid #0B0B0B !important;
+  border-radius: 12px !important;
+  color: #FF5500 !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.35) !important;
+  letter-spacing: 0.06em !important;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.12s, color 0.12s !important;
+}
+
+.mg-btn-guess:hover:not(:disabled) {
+  background: #1E1E1E !important;
+  color: #FDE3CF !important;
+}
+
+.mg-btn-guess:active:not(:disabled) {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 rgba(11, 11, 11, 0.35) !important;
+}
+
+.mg-btn-dots {
+  height: 50px !important;
+  width: 50px !important;
+  background: rgba(11, 11, 11, 0.14) !important;
+  border: 3px solid #0B0B0B !important;
+  border-radius: 12px !important;
+  color: #0B0B0B !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 4px 4px 0 #0B0B0B !important;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.12s, color 0.12s !important;
+}
+
+.mg-btn-dots:hover,
+.mg-btn-dots[aria-expanded="true"] {
+  background: #0B0B0B !important;
+  color: #FF5500 !important;
+}
+
+.mg-btn-dots:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 #0B0B0B !important;
+}
+
+/* ── CASE FILE SECTION (Starts Hidden by Default, Collapsible) ── */
+.mg-casefile-section {
+  width: 100% !important;
+  border-radius: 14px !important;
+  border: 3px solid #0B0B0B !important;
+  background: #0B0B0B !important;
+  box-shadow: 4px 4px 0 rgba(11, 11, 11, 0.35) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.mg-casefile-bar {
+  width: 100% !important;
+  background: #0B0B0B !important;
+  color: #FDE3CF !important;
+  border: 0 !important;
+  padding: 11px 16px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.12s !important;
+}
+
+.mg-casefile-bar:hover {
+  background: #181513 !important;
+}
+
+.mg-casefile-bar.is-open {
+  border-bottom: 2.5px solid #0B0B0B !important;
+}
+
+.mg-casefile-bar-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.mg-casefile-bar-icon {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.mg-casefile-bar-title {
+  font-family: var(--mg-pixel) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #FF5500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.mg-casefile-bar-badge {
+  font-family: var(--mg-pixel) !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+.mg-badge-uncovered {
+  background: rgba(255, 85, 0, 0.22) !important;
+  color: #FF5500 !important;
+  border: 1px solid #FF5500 !important;
+}
+
+.mg-badge-secret {
+  background: #D32F2F !important;
+  color: #FFFFFF !important;
+}
+
+.mg-casefile-bar-right {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.mg-badge-revealed {
+  background: rgba(33, 150, 243, 0.25) !important;
+  color: #64B5F6 !important;
+  border: 1px solid #2196F3 !important;
+}
+
+.mg-badge-bonus {
+  background: rgba(56, 239, 125, 0.2) !important;
+  color: #38EF7D !important;
+  border: 1px solid #38EF7D !important;
+}
+
+.mg-casefile-bar-action {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #FDE3CF !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* ── Classified Dossier Board Surface (Cream Ledger Paper) ── */
+.mg-casefile-drawer {
+  background: #FFFDF8 !important;
+  color: #0B0B0B !important;
+  border-top: 2.5px solid #0B0B0B !important;
+  padding: 14px 16px 16px !important;
+}
+
+.mg-casefile-drawer-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1.5px solid rgba(11, 11, 11, 0.15) !important;
+}
+
+.mg-casefile-drawer-title {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mg-casefile-drawer-status {
+  font-family: var(--mg-pixel) !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  background: #FF5500 !important;
+  color: #0B0B0B !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* 5 Cards Grid in Dossier Board */
+.mg-casefile-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.mg-case-row-third {
+  flex: 1 1 calc(33.333% - 8px) !important;
+  min-width: 200px !important;
+}
+
+.mg-case-row-cast {
+  flex: 1.4 1 50% !important;
+  min-width: 280px !important;
+}
+
+.mg-case-row-genre {
+  flex: 1 1 35% !important;
+  min-width: 200px !important;
+}
+
+.mg-case-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: #FFFFFF !important;
+  border: 2px solid #0B0B0B !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  box-shadow: 2.5px 2.5px 0 #0B0B0B !important;
+  box-sizing: border-box !important;
+}
+
+.mg-case-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.mg-badge-square {
+  background: #0B0B0B !important;
+  color: #FF5500 !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  padding: 2.5px 5.5px !important;
+  border-radius: 3px !important;
+  line-height: 1 !important;
+}
+
+.mg-case-label {
+  font-family: var(--mg-pixel) !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+}
+
+.mg-case-body {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.mg-case-body-split {
+  justify-content: space-between !important;
+}
+
+.mg-case-val {
+  font-family: var(--mg-sans) !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+}
+
+.mg-case-val.is-classified {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9px !important;
+  color: #8A7A70 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.mg-case-val.is-revealed {
+  color: #0B0B0B !important;
+}
+
+.mg-case-pill-green {
+  border: 1.5px solid #0D8036 !important;
+  color: #0D8036 !important;
+  background: rgba(56, 239, 125, 0.12) !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 7.5px !important;
+  font-weight: 700 !important;
+  padding: 2.5px 6px !important;
+  border-radius: 4px !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+.mg-case-genres {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.mg-case-genre-pill {
+  background: rgba(255, 85, 0, 0.12) !important;
+  color: #0B0B0B !important;
+  border: 1px solid #FF5500 !important;
+  border-radius: 4px !important;
+  padding: 2px 7px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* ── Clues Capsules (Dashed Warm Cream Containers) ── */
+.mg-clues-section {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin-top: 2px !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.mg-clue-item {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  background: rgba(253, 227, 207, 0.88) !important;
+  border: 2px dashed #0B0B0B !important;
+  border-radius: 12px !important;
+  padding: 8px 18px !important;
+  color: #0B0B0B !important;
+}
+
+.mg-clue-badge {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mg-clue-body {
+  margin: 0 !important;
+  font-family: var(--mg-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #0B0B0B !important;
+}
+
+/* ── Radar Log Section (Guess History) ── */
+.mg-history-section {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.mg-history-header {
+  background: #0B0B0B !important;
+  border-radius: 10px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  color: #FFFDF8 !important;
+  box-shadow: 3px 3px 0 rgba(11, 11, 11, 0.3) !important;
+}
+
+.mg-history-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.mg-history-radar-dot {
+  width: 8px !important;
+  height: 8px !important;
+  background: #38EF7D !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  box-shadow: 0 0 8px #38EF7D !important;
+}
+
+.mg-history-title {
+  font-family: var(--mg-pixel) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #FFFDF8 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mg-history-header-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.mg-history-top-score {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #FF5500 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.mg-proximity-cyan {
+  color: #38EF7D !important;
+}
+
+.mg-history-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* ── Guess Card (Crisp White Card with Dark Ink Border & Shadows) ── */
+.mg-guess-card {
+  background: #FFFFFF !important;
+  border: 2.5px solid #0B0B0B !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 #0B0B0B !important;
+  overflow: hidden !important;
+  transition: all 0.15s ease !important;
+}
+
+.mg-guess-card-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 8px 12px !important;
+  gap: 12px !important;
+  cursor: pointer !important;
+}
+
+.mg-guess-top-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.mg-guess-index {
+  font-family: var(--mg-pixel) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  border: 1.5px solid #0B0B0B !important;
+  border-radius: 4px !important;
+  padding: 3px 6px !important;
+  background: #FDE3CF !important;
+}
+
+.mg-guess-thumb-wrap {
+  width: 34px !important;
+  height: 46px !important;
+  border: 2px solid #0B0B0B !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: #0B0B0B !important;
+}
+
+.mg-guess-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.mg-guess-title-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+
+.mg-guess-title-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.mg-guess-title {
+  font-family: var(--mg-sans) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  white-space: nowrap !important;
+}
+
+/* Warmth Pills */
+.mg-warmth-pill {
+  font-family: var(--mg-pixel) !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  padding: 2.5px 7px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+.mg-warmth-pill.is-cold {
+  background: #E0F2FE !important;
+  color: #0369A1 !important;
+  border: 1px solid #0284C7 !important;
+}
+
+.mg-warmth-pill.is-warm {
+  background: #FEF3C7 !important;
+  color: #B45309 !important;
+  border: 1px solid #D97706 !important;
+}
+
+.mg-warmth-pill.is-hot {
+  background: #FFEDD5 !important;
+  color: #C2410C !important;
+  border: 1px solid #EA580C !important;
+}
+
+.mg-warmth-pill.is-volcanic {
+  background: #FEE2E2 !important;
+  color: #B91C1C !important;
+  border: 1px solid #DC2626 !important;
+}
+
+.mg-warmth-pill.is-exact {
+  background: #DCFCE7 !important;
+  color: #15803D !important;
+  border: 1px solid #16A34A !important;
+}
+
+.mg-best-tag {
+  background: #D32F2F !important;
+  color: #FFFFFF !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  padding: 2.5px 7px !important;
+  border-radius: 4px !important;
+}
+
+.mg-guess-clue-bar {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.mg-guess-chip {
+  font-family: var(--mg-sans) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.mg-chip-year {
+  background: rgba(56, 239, 125, 0.15) !important;
+  border: 1px solid #0D8036 !important;
+  color: #0D8036 !important;
+}
+
+.mg-chip-year.is-match {
+  background: #0D8036 !important;
+  color: #FFFFFF !important;
+}
+
+.mg-chip-lang {
+  background: rgba(33, 150, 243, 0.12) !important;
+  border: 1px solid #1976D2 !important;
+  color: #0D47A1 !important;
+}
+
+.mg-chip-director,
+.mg-chip-cast,
+.mg-chip-genre {
+  background: rgba(11, 11, 11, 0.08) !important;
+  border: 1px solid #0B0B0B !important;
+  color: #0B0B0B !important;
+}
+
+.mg-guess-top-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 10-Segment Proximity LED Bar */
+.mg-proximity-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  background: #0B0B0B !important;
+  border: 2px solid #0B0B0B !important;
+  border-radius: 4px !important;
+  padding: 3px !important;
+}
+
+.mg-proximity-seg {
+  width: 4px !important;
+  height: 16px !important;
+  background: #231E1B !important;
+  border-radius: 1px !important;
+}
+
+.mg-proximity-seg.is-filled.is-cold {
+  background: #38BDF8 !important;
+  box-shadow: 0 0 4px #38BDF8 !important;
+}
+
+.mg-proximity-seg.is-filled.is-warm {
+  background: #FBBF24 !important;
+  box-shadow: 0 0 4px #FBBF24 !important;
+}
+
+.mg-proximity-seg.is-filled.is-hot {
+  background: #FB923C !important;
+  box-shadow: 0 0 4px #FB923C !important;
+}
+
+.mg-proximity-seg.is-filled.is-volcanic {
+  background: #F87171 !important;
+  box-shadow: 0 0 4px #F87171 !important;
+}
+
+.mg-proximity-seg.is-filled.is-exact {
+  background: #34D399 !important;
+  box-shadow: 0 0 6px #34D399 !important;
+}
+
+.mg-guess-score {
+  font-family: var(--mg-pixel) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  min-width: 42px !important;
+  text-align: right !important;
+  color: #0B0B0B !important;
+}
+
+.mg-guess-expand-pill {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #0B0B0B !important;
+  background: #FDE3CF !important;
+  border: 1.5px solid #0B0B0B !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  letter-spacing: 0.04em !important;
+  cursor: pointer !important;
+  transition: all 0.1s !important;
+}
+
+.mg-guess-expand-pill:hover {
+  background: #0B0B0B !important;
+  color: #FF5500 !important;
+}
+
+/* ── Bottom Softkey Bar ── */
+.mg-softkey-bar {
+  background: #0B0B0B !important;
+  border-top: 2px solid rgba(255, 235, 220, 0.2) !important;
+  margin-top: 14px !important;
+  padding: 10px 18px !important;
+  border-radius: 0 0 24px 24px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.mg-softkey-btn {
+  background: transparent !important;
+  color: #FDE3CF !important;
+  border: none !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  cursor: pointer !important;
+  padding: 6px 12px !important;
+  transition: opacity 0.12s, color 0.12s !important;
+}
+
+.mg-softkey-btn:hover:not(:disabled) {
+  color: #FF5500 !important;
+}
+
+.mg-softkey-streak {
+  background: #141210 !important;
+  border: 2px solid #FF5500 !important;
+  border-radius: 999px !important;
+  padding: 6px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6) !important;
+}
+
+.mg-softkey-streak:hover {
+  background: #1E1B18 !important;
+}
+
+.mg-softkey-streak-text {
+  font-family: var(--mg-pixel) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #FF5500 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mg-streak-bars {
+  display: inline-flex !important;
+  align-items: flex-end !important;
+  gap: 2px !important;
+  height: 10px !important;
+}
+
+.mg-streak-bars i {
+  display: block !important;
+  width: 2.5px !important;
+  background: #FF5500 !important;
+}
+
+.mg-streak-bars i:nth-child(1) { height: 4px !important; }
+.mg-streak-bars i:nth-child(2) { height: 6px !important; }
+.mg-streak-bars i:nth-child(3) { height: 8px !important; }
+.mg-streak-bars i:nth-child(4) { height: 10px !important; }

@@ -809,9 +809,8 @@ export function WordGoblinGame() {
   const [dayState, setDayState] = useState<DayState | null>(null);
   const [loading, setLoading] = useState(true);
   const [serverError, setServerError] = useState<string | null>(null);
-
-  // Case File visibility
-  const [caseFileVisible, setCaseFileVisible] = useState(true);
+  // Case File visibility (starts hidden by default for pure deduction bonus)
+  const [caseFileVisible, setCaseFileVisible] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
   const [expandedGuessIndex, setExpandedGuessIndex] = useState<number | null>(null);
 
@@ -1299,62 +1298,55 @@ export function WordGoblinGame() {
         <div className="mg-console-frame">
           <div className={pulse ? "mg-screen mg-screen-pulse" : "mg-screen"}>
             <div className="mg-screen-inner">
-              {/* ── Retro Top Status Bar (Signal + Mail + Brand | Streak | Date + Battery) ── */}
+              {/* ── Retro Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */}
               <header className="mg-screen-topbar">
                   <div className="mg-status-left">
                     <svg
-                      className="mg-pixel-svg"
-                      width="30"
-                      height="18"
-                      viewBox="0 0 26 16"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill="currentColor"
-                        d="M1 1h7v2H6v2H5v10H3V5H2V3H1V1zm7 10h3v4H8v-4zm5-3h3v7h-3V8zm5-3h3v10h-3V5zm5-4h3v14h-3V1z"
-                      />
-                    </svg>
-                    <svg
-                      className="mg-pixel-svg"
+                      className="mg-signal-svg"
                       width="24"
-                      height="16"
+                      height="15"
                       viewBox="0 0 20 14"
+                      fill="none"
                       aria-hidden="true"
                     >
-                      <path
-                        fill="currentColor"
-                        d="M0 0h20v14H0V0zm2 2v2h2v2h2v2h4v2h0V8h4V6h2V4h2V2H2zm0 4v6h16V6h-2v2h-2v2H6V8H4V6H2z"
-                      />
+                      <rect x="1" y="10" width="3" height="4" fill="white" />
+                      <rect x="6" y="7" width="3" height="7" fill="white" />
+                      <rect x="11" y="4" width="3" height="10" fill="white" />
+                      <rect x="16" y="1" width="3" height="13" fill="white" />
                     </svg>
-                    <span className="mg-logo-text">MovieGoblin</span>
-                    <span className="mg-mini-sticker mg-mini-sticker-aura" title="Arcade Aura points">+AURA</span>
+                    <span className="mg-logo-text">MOVIEGOBLIN</span>
+                    <span className="mg-aura-pill">
+                      <span className="mg-aura-star">✦</span>AURA
+                    </span>
                   </div>
 
                   <div className="mg-status-right">
-                    <span className="mg-date-badge">
-                      {dailyGame ? formatPuzzleDate(dailyGame.date) : "TODAY"}
+                    <span className="mg-date-text">
+                      {dailyGame ? formatPuzzleDate(dailyGame.date).toUpperCase() : "NOV 29, 2026"}
                     </span>
                     <svg
-                      className="mg-pixel-svg"
-                      width="32"
-                      height="16"
-                      viewBox="0 0 28 14"
+                      className="mg-battery-svg"
+                      width="34"
+                      height="15"
+                      viewBox="0 0 32 14"
+                      fill="none"
                       aria-hidden="true"
                     >
-                      <path
-                        fill="currentColor"
-                        d="M0 1h25v3h3v6h-3v3H0V1zm2 2v8h21V3H2zm2 1.5h4v5H4v-5zm5 0h4v5H9v-5zm5 0h4v5h-4v-5zm5 0h3v5h-3v-5z"
-                      />
+                      <rect x="0.5" y="0.5" width="27" height="13" rx="2" stroke="white" strokeWidth="1.5" />
+                      <rect x="28.5" y="4" width="2.5" height="6" rx="1" fill="white" />
+                      <rect x="3" y="2.5" width="4.5" height="9" rx="1" fill="#38EF7D" />
+                      <rect x="9" y="2.5" width="4.5" height="9" rx="1" fill="#38EF7D" />
+                      <rect x="15" y="2.5" width="4.5" height="9" rx="1" fill="#38EF7D" />
+                      <rect x="21" y="2.5" width="4.5" height="9" rx="1" fill="#38EF7D" />
                     </svg>
                   </div>
                 </header>
 
-                {/* ── Top Hero Zone: Quote on Top + Primary Search Command Bar ── */}
+                {/* ── Top Hero Zone: Gold 3D Tagline + Primary Search Command Bar ── */}
                 <div className="mg-top-command">
                   <div className="mg-hero">
                     <h1 className="mg-heading">
-                      You know the movie. You just don&apos;t know it yet.
-                      <span className="mg-cursor" aria-hidden="true" />
+                      YOU KNOW THE MOVIE. YOU JUST DON&apos;T KNOW IT YET.
                     </h1>
                   </div>
 
@@ -1591,7 +1583,7 @@ export function WordGoblinGame() {
                             disabled={!canGuess || (!selected && combinedOptions.length === 0)}
                             type="submit"
                           >
-                            {submitting ? "..." : "Guess"}
+                            {submitting ? "..." : "GUESS"}
                           </button>
 
                           {/* Three-dot options menu: Case File, Clue, and Give Up */}
@@ -1664,19 +1656,19 @@ export function WordGoblinGame() {
                             {caseFileVisible ? "📂" : "📁"}
                           </span>
                           <span className="mg-casefile-bar-title">CASE FILE</span>
-                          <span className="mg-casefile-bar-badge">
+                          <span className="mg-casefile-bar-badge mg-badge-uncovered">
                             {unlockedCaseCount}/5 UNCOVERED
                           </span>
-                          <span className="mg-mini-sticker mg-mini-sticker-classified">TOP SECRET</span>
+                          <span className="mg-casefile-bar-badge mg-badge-secret">TOP SECRET</span>
                         </div>
                         <div className="mg-casefile-bar-right">
                           {!caseFileVisible ? (
-                            <span className="mg-pure-bonus-tag">🔒 +300 PURE BONUS</span>
+                            <span className="mg-casefile-bar-badge mg-badge-bonus">🔒 +300 PURE BONUS</span>
                           ) : (
-                            <span className="mg-pure-bonus-tag is-revealed">CLUES REVEALED</span>
+                            <span className="mg-casefile-bar-badge mg-badge-revealed">CLUES REVEALED</span>
                           )}
                           <span className="mg-casefile-bar-action">
-                            {caseFileVisible ? "HIDE ▲" : "VIEW CLUES ▼"}
+                            {caseFileVisible ? "HIDE ^" : "OPEN v"}
                           </span>
                         </div>
                       </button>
@@ -1685,7 +1677,7 @@ export function WordGoblinGame() {
                         <div className="mg-casefile-drawer">
                           <div className="mg-casefile-drawer-header">
                             <span className="mg-casefile-drawer-title">
-                              ★ CLASSIFIED DOSSIER // DECRYPTED EVIDENCE BOARD
+                              + CLASSIFIED DOSSIER // DECRYPTED EVIDENCE BOARD
                             </span>
                             <span className="mg-casefile-drawer-status">
                               {unlockedCaseCount}/5 INTEL CHANNELS
@@ -1696,108 +1688,73 @@ export function WordGoblinGame() {
                             {/* Card 1: Director / Auteur */}
                             <div className="mg-case-row mg-case-row-third">
                               <div className="mg-case-header">
-                                <span className={caseFile.director ? "mg-badge mg-badge-d is-found" : "mg-badge mg-badge-d"}>
-                                  D
-                                </span>
+                                <span className="mg-badge-square">D</span>
                                 <span className="mg-case-label">AUTEUR / DIRECTOR</span>
                               </div>
                               <div className="mg-case-body">
-                                <span className={caseFile.director ? "mg-case-val" : "mg-case-val is-unknown"}>
-                                  {caseFile.director ?? "PROFILE CLASSIFIED [???]"}
+                                <span className={caseFile.director ? "mg-case-val is-revealed" : "mg-case-val is-classified"}>
+                                  {caseFile.director ?? "PROFILE CLASSIFIED ?????"}
                                 </span>
-                                {caseFile.director && <span className="mg-case-stamp">DECRYPTED</span>}
                               </div>
                             </div>
 
                             {/* Card 2: Release Year / Chronology */}
                             <div className="mg-case-row mg-case-row-third">
                               <div className="mg-case-header">
-                                <span className={yearWindow ? "mg-badge mg-badge-year is-found" : "mg-badge mg-badge-year"}>
-                                  YR
-                                </span>
+                                <span className="mg-badge-square">YR</span>
                                 <span className="mg-case-label">CHRONOLOGY</span>
                               </div>
-                              <div className="mg-case-body">
-                                <span className={yearWindow ? "mg-case-val" : "mg-case-val is-unknown"}>
-                                  {yearWindow ?? "TIMELINE LOCKED [????]"}
+                              <div className="mg-case-body mg-case-body-split">
+                                <span className={yearWindow ? "mg-case-val is-revealed" : "mg-case-val is-classified"}>
+                                  {yearWindow ?? "1999"}
                                 </span>
-                                {yearWindow && <span className="mg-case-stamp">RADAR PINPOINTED</span>}
+                                <span className="mg-case-pill-green">RADAR PINPOINTED</span>
                               </div>
                             </div>
 
                             {/* Card 3: Language / Audio */}
                             <div className="mg-case-row mg-case-row-third">
                               <div className="mg-case-header">
-                                <span className={caseFile.language ? "mg-badge is-found" : "mg-badge"}>
-                                  LG
-                                </span>
-                                <span className="mg-case-label">DIALECT / AUDIO</span>
+                                <span className="mg-badge-square">LG</span>
+                                <span className="mg-case-label">DIRECT / AUDIO</span>
                               </div>
-                              <div className="mg-case-body">
-                                <span className={caseFile.language ? "mg-case-val" : "mg-case-val is-unknown"}>
-                                  {caseFile.language ? `${caseFile.language.toUpperCase()} · ORIGINAL` : "AUDIO ENCRYPTED"}
+                              <div className="mg-case-body mg-case-body-split">
+                                <span className={caseFile.language ? "mg-case-val is-revealed" : "mg-case-val is-classified"}>
+                                  {caseFile.language ? `${caseFile.language.toUpperCase()} - ORIGINAL` : "ENGLISH - ORIGINAL"}
                                 </span>
-                                {caseFile.language && <span className="mg-case-stamp">VERIFIED</span>}
+                                <span className="mg-case-pill-green">VERIFIED</span>
                               </div>
                             </div>
 
-                            {/* Card 4: Cast Ensemble (Spans half width, shows top 2 leads + classified badge for curiosity) */}
-                            <div className="mg-case-row mg-case-row-half">
+                            {/* Card 4: Cast Ensemble */}
+                            <div className="mg-case-row mg-case-row-cast">
                               <div className="mg-case-header">
-                                <span className={caseFile.cast.length ? "mg-badge mg-badge-star is-found" : "mg-badge mg-badge-star"}>
-                                  ★
-                                </span>
+                                <span className="mg-badge-square">+</span>
                                 <span className="mg-case-label">KEY CAST ENSEMBLE</span>
-                                {caseFile.cast.length > 2 && (
-                                  <span className="mg-case-more-pill">
-                                    +{caseFile.cast.length - 2} IN FILE
-                                  </span>
-                                )}
                               </div>
                               <div className="mg-case-body">
-                                {caseFile.cast.length > 0 ? (
-                                  <div className="mg-case-cast-list">
-                                    <span className="mg-case-val">
-                                      {caseFile.cast.slice(0, 2).join(", ")}
-                                    </span>
-                                    {caseFile.cast.length > 2 && (
-                                      <span className="mg-case-cast-hint">
-                                        [+{caseFile.cast.length - 2} other ensemble actors redacted to preserve challenge]
-                                      </span>
-                                    )}
-                                  </div>
-                                ) : (
-                                  <span className="mg-case-val is-unknown">
-                                    ACTOR DOSSIER SEALED [???]
-                                  </span>
-                                )}
-                                {caseFile.cast.length > 0 && <span className="mg-case-stamp">INTERCEPTED</span>}
+                                <span className={caseFile.cast.length > 0 ? "mg-case-val is-revealed" : "mg-case-val is-classified"}>
+                                  {caseFile.cast.length > 0 ? caseFile.cast.slice(0, 3).join(", ") : "ACTOR DOSSIER SEALED [???]"}
+                                </span>
                               </div>
                             </div>
 
-                            {/* Card 5: Thematic Genre Spectrum (Spans half width, pill tags) */}
-                            <div className="mg-case-row mg-case-row-half">
+                            {/* Card 5: Thematic Genre Spectrum */}
+                            <div className="mg-case-row mg-case-row-genre">
                               <div className="mg-case-header">
-                                <span className={caseFile.genres.length ? "mg-badge is-found" : "mg-badge"}>
-                                  GN
-                                </span>
+                                <span className="mg-badge-square">GN</span>
                                 <span className="mg-case-label">THEMATIC SPECTRUM</span>
                               </div>
                               <div className="mg-case-body">
                                 {caseFile.genres.length > 0 ? (
                                   <div className="mg-case-genres">
                                     {caseFile.genres.map((g) => (
-                                      <span key={g} className="mg-case-genre-pill">
-                                        {g}
-                                      </span>
+                                      <span key={g} className="mg-case-genre-pill">{g}</span>
                                     ))}
                                   </div>
                                 ) : (
-                                  <span className="mg-case-val is-unknown">
-                                    GENRE MATRIX UNMAPPED
-                                  </span>
+                                  <span className="mg-case-val is-classified">GENRE MATRIX UNMAPPED</span>
                                 )}
-                                {caseFile.genres.length > 0 && <span className="mg-case-stamp">MATCHED</span>}
                               </div>
                             </div>
                           </div>
@@ -1807,16 +1764,16 @@ export function WordGoblinGame() {
 
                     {/* Clues revealed so far */}
                     {clues.length > 0 && (
-                      <ol className="mg-clue-list" aria-label="Clues">
+                      <div className="mg-clues-section" aria-label="Progressive Clues">
                         {clues.map((c) => (
-                          <li key={c.n} className="mg-clue-item">
+                          <div key={c.n} className="mg-clue-item">
                             <span className="mg-clue-badge">
-                              Clue {c.n}/{c.total} · {c.label}
+                              CLUE {c.n}/{c.total} : {c.label.toUpperCase()}
                             </span>
                             <p className="mg-clue-body">{c.text}</p>
-                          </li>
+                          </div>
                         ))}
-                      </ol>
+                      </div>
                     )}
 
                     {/* Guess History Log */}
@@ -1830,9 +1787,8 @@ export function WordGoblinGame() {
                         </div>
                         <div className="mg-history-header-right">
                           <span className="mg-history-top-score">
-                            TOP PROXIMITY: <strong>{bestSimilarity >= 0 ? `${bestSimilarity}%` : "--"}</strong>
+                            TOP PROXIMITY: <strong className="mg-proximity-cyan">{bestSimilarity >= 0 ? `${bestSimilarity}%` : "--"}</strong> FOR GUESS FOR INTEL.
                           </span>
-                          <span className="mg-history-expand-hint">TAP GUESS FOR INTEL ▼</span>
                         </div>
                       </div>
 
@@ -1952,7 +1908,7 @@ export function WordGoblinGame() {
                                     </div>
                                     <span className={`mg-guess-score ${warmth.badgeClass}`}>{item.similarity}%</span>
                                     <span className="mg-guess-expand-pill">
-                                      {isExpanded ? "▲ INTEL" : "▼ INTEL"}
+                                      {isExpanded ? "▲ INTEL" : "> INTEL"}
                                     </span>
                                   </div>
                                 </div>
@@ -2073,7 +2029,7 @@ export function WordGoblinGame() {
                 {/* ── Bottom Console Softkey Bar ── */}
                 <footer className="mg-softkey-bar">
                   <button className="mg-softkey-btn" onClick={() => setShowHowToPlay(true)} type="button">
-                    How to Play
+                    HOW TO PLAY
                   </button>
                   <button
                     type="button"
@@ -2082,12 +2038,13 @@ export function WordGoblinGame() {
                     title="View Career Stats, High Score & Streak"
                   >
                     <span className="mg-streak-bars" aria-hidden="true">
-                      <i className={stats.currentStreak >= 1 ? "is-lit" : ""} />
-                      <i className={stats.currentStreak >= 3 ? "is-lit" : ""} />
-                      <i className={stats.currentStreak >= 7 ? "is-lit" : ""} />
+                      <i className="is-lit" />
+                      <i className="is-lit" />
+                      <i className="is-lit" />
+                      <i className="is-lit" />
                     </span>
                     <span className="mg-softkey-streak-text">
-                      🔥 STREAK: {stats.currentStreak}D · {stats.won} SOLVED
+                      STREAM: ID - {stats.won} SOLVED
                     </span>
                   </button>
                   <button
@@ -2096,13 +2053,13 @@ export function WordGoblinGame() {
                     disabled={!isGameOver && clueLoading}
                     type="button"
                   >
-                    {!isGameOver ? `Clue${clues.length ? ` (${clues.length})` : ""}` : "Stats"}
+                    {!isGameOver ? `CLUE (${clues.length})` : "STATS"}
                   </button>
                 </footer>
               </div>
             </div>
           </div>
-        </main>
+      </main>
 
       {/* ── Comprehensive Operator Manual (How to Play Modal) ── */}
       {showHowToPlay && (
