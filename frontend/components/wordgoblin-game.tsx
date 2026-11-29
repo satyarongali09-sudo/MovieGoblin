@@ -1779,12 +1779,10 @@ export function WordGoblinGame() {
                       <div className="mg-clues-section" aria-label="Progressive Clues">
                         {clues.map((c) => (
                           <div key={c.n} className="mg-clue-item">
-                            <div className="mg-clue-item-header">
-                              <span className="mg-clue-badge">
-                                CLUE {c.n}/{c.total} : {c.label.toUpperCase()}
-                              </span>
-                            </div>
-                            <div className="mg-clue-body">{c.text}</div>
+                            <span className="mg-clue-badge">
+                              CLUE {c.n}/{c.total} • {c.label.toUpperCase()}
+                            </span>
+                            <span className="mg-clue-body">{c.text}</span>
                           </div>
                         ))}
                       </div>
