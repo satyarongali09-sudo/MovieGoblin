@@ -1306,6 +1306,9 @@ export function WordGoblinGame() {
           </svg>
 
           <div className={pulse ? "mg-screen mg-screen-pulse" : "mg-screen"}>
+            {/* Locked Viewport Background Layer (Zero Zoom / Zero Drift) */}
+            <div className="mg-screen-bg" aria-hidden="true" />
+
             <div className="mg-screen-inner">
               {/* ── Retro Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */}
               <header className="mg-screen-topbar">
@@ -1777,9 +1780,9 @@ export function WordGoblinGame() {
                         {clues.map((c) => (
                           <div key={c.n} className="mg-clue-item">
                             <span className="mg-clue-badge">
-                              CLUE {c.n}/{c.total} : {c.label.toUpperCase()}
+                              CLUE {c.n}/{c.total} • {c.label.toUpperCase()}
                             </span>
-                            <p className="mg-clue-body">{c.text}</p>
+                            <span className="mg-clue-body">{c.text}</span>
                           </div>
                         ))}
                       </div>
