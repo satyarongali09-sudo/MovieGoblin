@@ -5183,18 +5183,16 @@ p {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   MOVIEGOBLIN — RETRO NINTENDO CRT CONSOLE UI (1:1 PIXEL-PERFECT REPLICA)
-   Faithfully replicates the reference photo in every detail:
-   - Authentic curved 3D CRT television monitor casing with barrel distortion
-   - Vibrant 8-bit NES blue sky screen (#5c94fc) with pixel clouds & green hills
-   - Golden yellow 3D pixel tagline & yellow arcade action buttons (#FBBF24)
-   - Crisp white cards with solid black ink borders (#000000)
-   - 10-LED segmented glowing proximity meters & tactical badges
-   - 4-sided curved rainbow bezel framing the screen with colorful refraction edges
+   MOVIEGOBLIN — FULL-SCREEN RETRO NINTENDO CRT CONSOLE UI
+   - TRUE FULL SCREEN: zero black letterbox sides, fills 100vw x 100vh
+   - CRT television frame edge-to-edge
+   - Curved blue CRT screen (#5c94fc) with colorful refraction edges
+   - Pixel clouds, hills, and dirt ground stretching across the display
+   - Centered arcade UI deck with golden tagline, search bar, case file & radar log
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --mg-bg-room: #060608 !important;
+  --mg-bg-room: #000000 !important;
   --mg-chassis: #121215 !important;
   --mg-screen-sky: #5c94fc !important;
   --mg-yellow-arcade: #FBBF24 !important;
@@ -5209,14 +5207,17 @@ p {
 
 html,
 body {
-  background-color: #060608 !important;
+  background-color: #000000 !important;
   margin: 0 !important;
   padding: 0 !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  overflow-x: hidden !important;
 }
 
-/* Base Page — Dark Room CRT Arcade Environment */
+/* Base Page — Zero Margins, Fills 100% Viewport Width & Height */
 .mg-container {
-  background-color: #060608 !important;
+  background-color: #050508 !important;
   min-height: 100vh !important;
   width: 100% !important;
   max-width: 100vw !important;
@@ -5226,48 +5227,51 @@ body {
   font-family: var(--mg-sans) !important;
   display: flex !important;
   flex-direction: column !important;
-  align-items: center !important;
+  align-items: stretch !important;
   justify-content: flex-start !important;
-  padding: 8px 12px 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-/* Console Main Wrapper — Broad Scale Filling Desktop Viewport Naturally */
+/* Console Main Wrapper — True Full Screen (No Black Letterboxing) */
 .mg-main {
   width: 100% !important;
-  max-width: 1360px !important;
+  max-width: 100vw !important;
+  min-height: 100vh !important;
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
-  align-items: center !important;
-  margin: 0 auto !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 1 !important;
 }
 
-/* ── Physical Curved Dark Bezel Framing the CRT Screen (Classic Television Monitor) ── */
+/* ── CRT Television Chassis Framing (Snug to Viewport Edges) ── */
 .mg-console-frame {
   width: 100% !important;
-  max-width: 100% !important;
+  max-width: 100vw !important;
+  min-height: 100vh !important;
   box-sizing: border-box !important;
   position: relative !important;
-  padding: 14px 18px 18px !important;
-  background: radial-gradient(circle at 50% 12%, #222228 0%, #111114 75%, #08080a 100%) !important;
-  border-radius: 44px !important;
-  border: 4px solid #000000 !important;
-  box-shadow:
-    0 25px 70px rgba(0, 0, 0, 0.98),
-    0 6px 20px rgba(0, 0, 0, 0.9),
-    inset 0 3px 2px rgba(255, 255, 255, 0.16),
-    inset 0 -4px 8px rgba(0, 0, 0, 0.95),
-    0 0 50px rgba(92, 148, 252, 0.22) !important;
+  padding: 8px 12px 12px !important;
+  background: radial-gradient(circle at 50% 12%, #222228 0%, #101014 75%, #050507 100%) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
 }
 
-/* ── Prominent Curved Blue CRT Screen (Nintendo 8-bit Sky with Colorful Refraction Edges) ── */
+/* ── Full-Screen Curved Blue CRT Screen (Nintendo 8-bit Sky with Colorful Refraction Edges) ── */
 .mg-screen {
   background: radial-gradient(circle at 50% 35%, #6da1fc 0%, #5c94fc 65%, #467fe6 100%) !important;
   color: #000000 !important;
-  border-radius: 36px !important;
+  border-radius: 28px !important;
   border: 3.5px solid #000000 !important;
-  min-height: 700px !important;
-  padding: 16px 22px 18px !important;
+  min-height: calc(100vh - 20px) !important;
+  padding: 14px 20px 16px !important;
   display: flex !important;
   flex-direction: column !important;
   position: relative !important;
@@ -5275,13 +5279,14 @@ body {
   max-width: 100% !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
+  flex: 1 !important;
   box-shadow:
     inset 0 0 50px rgba(0, 0, 0, 0.45),
     inset 3px 0 8px rgba(255, 60, 120, 0.35),
     inset -3px 0 8px rgba(0, 220, 255, 0.35),
     inset 0 3px 8px rgba(80, 255, 120, 0.25),
     inset 0 -3px 8px rgba(255, 200, 0, 0.25),
-    0 0 25px rgba(0, 0, 0, 0.9) !important;
+    0 0 20px rgba(0, 0, 0, 0.9) !important;
 }
 
 /* Subtle Authentic CRT Raster Scanlines */
@@ -5298,7 +5303,7 @@ body {
     transparent 1px,
     transparent 2.5px
   ) !important;
-  border-radius: 32px !important;
+  border-radius: 24px !important;
 }
 
 /* Top Glass Glare Reflection */
@@ -5317,7 +5322,7 @@ body {
   ) !important;
   pointer-events: none !important;
   z-index: 9 !important;
-  border-radius: 32px 32px 0 0 !important;
+  border-radius: 24px 24px 0 0 !important;
 }
 
 /* 8-Bit Nintendo CRT Scenery (Clouds, Hills, Ground) */
@@ -5385,6 +5390,7 @@ body {
   z-index: 1 !important;
 }
 
+/* Centered UI Deck Inside the Full-Screen Display */
 .mg-screen-inner {
   position: relative !important;
   z-index: 3 !important;
@@ -5392,7 +5398,10 @@ body {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  gap: 16px !important;
+  gap: 14px !important;
+  width: 100% !important;
+  max-width: 1260px !important;
+  margin: 0 auto !important;
 }
 
 /* ── Top Status Bar: Signal + Brand + *AURA | Date + Battery ── */
