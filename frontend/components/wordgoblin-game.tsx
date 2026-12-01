@@ -201,16 +201,31 @@ function AnswerCard({ answer }: { answer: RevealedAnswer }) {
   return (
     <div className="mg-answer">
       <div className="mg-answer-layout">
-        {posterUrl && !imgFailed && (
+        {posterUrl && (
           <div className="mg-answer-poster-frame">
-            <img
-              src={posterUrl}
-              alt={answer.title}
-              className="mg-answer-poster"
-              crossOrigin="anonymous"
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-            />
+            {!imgFailed ? (
+              <img
+                src={posterUrl}
+                alt={answer.title}
+                className="mg-answer-poster"
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+              />
+            ) : (
+              <div className="mg-poster-placeholder" aria-label={answer.title}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                  <line x1="7" y1="2" x2="7" y2="22" />
+                  <line x1="17" y1="2" x2="17" y2="22" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="2" y1="7" x2="7" y2="7" />
+                  <line x1="2" y1="17" x2="7" y2="17" />
+                  <line x1="17" y1="17" x2="22" y2="17" />
+                  <line x1="17" y1="7" x2="22" y2="7" />
+                </svg>
+                <span className="mg-poster-fallback-text">{answer.year}</span>
+              </div>
+            )}
           </div>
         )}
         <div className="mg-answer-content">
@@ -292,33 +307,36 @@ function VictoryStickerDeck({
 
   const auraPoints = solved ? `+${breakdown.total}` : "+000";
   const speedBadge = !solved
-    ? "💀 SIGNAL LOST"
+    ? "SIGNAL LOST"
     : guessCount === 1
-      ? "⚡ FIRST-TRY SNIPE"
+      ? "FIRST-TRY SNIPE"
       : guessCount <= 3
-        ? "🔥 SHARP DETECTIVE"
+        ? "SHARP DETECTIVE"
         : guessCount <= 6
-          ? "🎬 TACTICAL SOLVE"
-          : "🛡️ CLUTCH RECOVERY";
+          ? "TACTICAL SOLVE"
+          : "CLUTCH RECOVERY";
 
   const protocolBadge = !solved
-    ? "⚠️ DOSSIER FORFEIT"
+    ? "DOSSIER FORFEIT"
     : breakdown.noCaseFileBonus > 0
-      ? "🔒 PURE INSTINCT (+300)"
+      ? "PURE INSTINCT (+300)"
       : cluesUsed === 0
-        ? "📂 CASE FILE OPENED"
-        : `🔍 ${cluesUsed} CLUE${cluesUsed === 1 ? "" : "S"} DECRYPTED`;
+        ? "CASE FILE OPENED"
+        : `${cluesUsed} CLUE${cluesUsed === 1 ? "" : "S"} DECRYPTED`;
 
   const swordLabel = !solved
     ? "BROKEN BLADE"
     : guessCount === 1
       ? "1-SHOT SLAYER"
       : guessCount <= 3
-        ? "DIAMOND EDGE"
+        ? "SILVER EDGE"
         : "LOOT CLAIMED";
 
   return (
-    <div className="mg-sticker-board" aria-label="Arcade achievement stickers and case telemetry">
+    <div
+      className={`mg-sticker-board ${solved ? "is-solved" : "is-lost"}`}
+      aria-label="Arcade achievement stickers and case telemetry"
+    >
       {/* Header bar with Brand and Date/Time */}
       <div className="mg-sticker-board-bar">
         <div className="mg-sticker-board-brand">
@@ -337,7 +355,7 @@ function VictoryStickerDeck({
 
       {/* Die-Cut Collector Stickers Row */}
       <div className="mg-sticker-row">
-        {/* Sticker 1: GTA Mission Passed! Respect + OR 8-Bit Arcade Game Over */}
+        {/* Sticker 1: Mission Passed! Respect + OR 8-Bit Arcade Game Over */}
         {solved ? (
           <div
             className="mg-diecut-sticker mg-sticker-mission"
@@ -362,7 +380,7 @@ function VictoryStickerDeck({
           </div>
         )}
 
-        {/* Sticker 2: +1000 AURA 8-Bit Pixel Die-Cut Sticker */}
+        {/* Sticker 2: +AURA 8-Bit Pixel Die-Cut Sticker */}
         <div
           className="mg-diecut-sticker mg-sticker-aura"
           title={`${auraPoints} AURA (Tap to copy)`}
@@ -374,7 +392,7 @@ function VictoryStickerDeck({
           <span className="mg-aura-word">AURA</span>
         </div>
 
-        {/* Sticker 3: Die-Cut Action Cat Martial Arts Arcade Sticker */}
+        {/* Sticker 3: Die-Cut Action Cat Arcade Sticker */}
         <div
           className="mg-diecut-sticker mg-sticker-cat-diecut"
           title="Action Cat // Clutch Strike (Tap to copy)"
@@ -393,7 +411,7 @@ function VictoryStickerDeck({
           <span className="mg-sticker-cat-diecut-label">{solved ? "CLUTCH CAT" : "FELINE FURY"}</span>
         </div>
 
-        {/* Sticker 4: 8-Bit Blocky Diamond Sword Die-Cut Sticker */}
+        {/* Sticker 4: 8-Bit Blocky Platinum Blade Die-Cut Sticker */}
         <div
           className="mg-diecut-sticker mg-sticker-pixel"
           title={`${swordLabel} (Tap to copy)`}
@@ -409,22 +427,22 @@ function VictoryStickerDeck({
           >
             {/* White Die-Cut Contour */}
             <polygon points="10,1 15,1 15,6 8,13 5,15 1,15 1,11 3,8" fill="#FFFFFF" />
-            {/* Cyan Diamond Blade */}
-            <rect x="11" y="2" width="3" height="3" fill="#00E5FF" />
-            <rect x="9" y="4" width="3" height="3" fill="#00E5FF" />
-            <rect x="7" y="6" width="3" height="3" fill="#00E5FF" />
-            <rect x="5" y="8" width="3" height="3" fill="#00B8D4" />
-            {/* White Blade Highlight */}
-            <rect x="12" y="2" width="1" height="1" fill="#E0FFFF" />
-            <rect x="10" y="4" width="1" height="1" fill="#E0FFFF" />
-            <rect x="8" y="6" width="1" height="1" fill="#E0FFFF" />
+            {/* Silver Platinum Blade */}
+            <rect x="11" y="2" width="3" height="3" fill="#CBD5E1" />
+            <rect x="9" y="4" width="3" height="3" fill="#CBD5E1" />
+            <rect x="7" y="6" width="3" height="3" fill="#94A3B8" />
+            <rect x="5" y="8" width="3" height="3" fill="#64748B" />
+            {/* Crisp White Blade Highlight */}
+            <rect x="12" y="2" width="1" height="1" fill="#FFFFFF" />
+            <rect x="10" y="4" width="1" height="1" fill="#FFFFFF" />
+            <rect x="8" y="6" width="1" height="1" fill="#F1F5F9" />
             {/* Crossguard */}
-            <rect x="3" y="8" width="2" height="2" fill="#00838F" />
-            <rect x="6" y="11" width="2" height="2" fill="#00838F" />
-            <rect x="4" y="9" width="3" height="3" fill="#26C6DA" />
-            {/* Wood Hilt & Gold Pommel */}
-            <rect x="3" y="11" width="2" height="2" fill="#6D4C41" />
-            <rect x="2" y="12" width="2" height="2" fill="#FFD600" />
+            <rect x="3" y="8" width="2" height="2" fill="#334155" />
+            <rect x="6" y="11" width="2" height="2" fill="#334155" />
+            <rect x="4" y="9" width="3" height="3" fill="#475569" />
+            {/* Graphite Hilt & Silver Pommel */}
+            <rect x="3" y="11" width="2" height="2" fill="#1E293B" />
+            <rect x="2" y="12" width="2" height="2" fill="#E2E8F0" />
           </svg>
           <span className="mg-pixel-sticker-label">{swordLabel}</span>
         </div>
@@ -443,7 +461,7 @@ function VictoryStickerDeck({
         <div className="mg-telemetry-cell">
           <span className="mg-telemetry-key">ARCHIVE RANK</span>
           <strong className="mg-telemetry-val">
-            🏆 RANK {breakdown.rank} · {breakdown.rankTitle}
+            RANK {breakdown.rank} · {breakdown.rankTitle}
           </strong>
         </div>
       </div>
@@ -678,7 +696,7 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
                         : "mg-sc-ledger-row is-stat is-muted"
                     }
                   >
-                    <span>🔒 Case File</span>
+                    <span>Case File Bonus</span>
                     <strong>{caseBonusText}</strong>
                   </div>
 
@@ -719,8 +737,13 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
         onClick={toggle}
         aria-pressed={flipped}
       >
-        <span className="mg-sc-flip-icon" aria-hidden="true">⇄</span>
-        <span>{flipped ? "FLIP TO FRONT SIDE (RANK BADGE)" : "FLIP CARD TO SEE BACK SIDE (BREAKDOWN)"}</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M17 2l4 4-4 4" />
+          <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+          <path d="M7 22l-4-4 4-4" />
+          <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+        </svg>
+        <span>{flipped ? "FLIP TO FRONT SIDE (RANK)" : "FLIP CARD FOR SCORE BREAKDOWN"}</span>
       </button>
 
       {/* Feedback Toast Notification */}
@@ -742,14 +765,14 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
                 className={`mg-sc-fmt-btn ${format === "sticker" ? "is-active" : ""}`}
                 onClick={() => setFormat("sticker")}
               >
-                🏷️ STICKER DECK
+                STICKER DECK
               </button>
               <button
                 type="button"
                 className={`mg-sc-fmt-btn ${format === "duo" ? "is-active" : ""}`}
                 onClick={() => setFormat("duo")}
               >
-                🎴 DUO CARDS
+                DUO CARDS
               </button>
             </div>
 
@@ -759,7 +782,11 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
               disabled={isGenerating}
               onClick={() => void handleShareCardImage()}
             >
-              <span className="mg-sc-action-icon">{isGenerating ? "⏳" : "📸"}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                <polyline points="16 6 12 2 8 6" />
+                <line x1="12" y1="2" x2="12" y2="15" />
+              </svg>
               <span>{isGenerating ? "CAPTURING..." : "SHARE SCORE CARD"}</span>
             </button>
 
@@ -771,7 +798,11 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
                 onClick={() => void handleCopyCardImage()}
                 title="Copy card image to clipboard (paste as sticker into Instagram Stories or chat)"
               >
-                <span>📋</span> COPY
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>COPY</span>
               </button>
               <button
                 type="button"
@@ -780,7 +811,12 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
                 onClick={() => void handleDownloadCard()}
                 title="Save high-res PNG image"
               >
-                <span>💾</span> SAVE PNG
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>SAVE PNG</span>
               </button>
               <button
                 type="button"
@@ -788,14 +824,22 @@ function ScoreCard({ breakdown, answer, dateLabel, solved, copied, onShare, onRe
                 onClick={onShare}
                 title="Copy plain text score report"
               >
-                <span>{copied ? "✓" : "📄"}</span> {copied ? "COPIED" : "TEXT"}
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>{copied ? "COPIED" : "TEXT"}</span>
               </button>
             </div>
           </>
         )}
 
         <button type="button" className="mg-sc-btn-reset" onClick={onReset}>
-          🔄 PLAY NEW / RESET PUZZLE
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+          <span>PLAY NEW / RESET PUZZLE</span>
         </button>
       </div>
     </div>
@@ -1354,13 +1398,17 @@ export function WordGoblinGame() {
                   </div>
                 </header>
 
-                {/* ── Top Hero Zone: Gold 3D Tagline + Primary Search Command Bar ── */}
-                <div className="mg-top-command">
-                  <div className="mg-hero">
-                    <h1 className="mg-heading">
-                      YOU KNOW THE MOVIE. YOU JUST DON&apos;T KNOW IT YET.
-                    </h1>
-                  </div>
+                {/* ── Scroll-Safe Middle Stage (Zero Clipping on Win/Loss Showcase) ── */}
+                <div className={isGameOver ? "mg-screen-stage is-game-over" : "mg-screen-stage"}>
+                  {/* ── Top Hero Zone: Gold 3D Tagline + Primary Search Command Bar ── */}
+                  <div className="mg-top-command">
+                    {!isGameOver && (
+                      <div className="mg-hero">
+                        <h1 className="mg-heading">
+                          YOU KNOW THE MOVIE. YOU JUST DON&apos;T KNOW IT YET.
+                        </h1>
+                      </div>
+                    )}
 
                   {/* Server Error */}
                   {serverError && (
@@ -2037,6 +2085,7 @@ export function WordGoblinGame() {
                     </section>
                   </div>
                 )}
+                </div>
 
                 {/* ── Bottom Console Softkey Bar ── */}
                 <footer className="mg-softkey-bar">

@@ -6683,196 +6683,624 @@ body {
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   GAME OVER / SOLVED / SCORECARD HIGH-CONTRAST CONSOLE OVERRIDES
+   GAME OVER / SOLVED / SCORECARD — FULL UNCLIPPED MONOCHROME TONAL SHOWCASE
    ══════════════════════════════════════════════════════════════════════ */
-.mg-banner {
-  background: rgba(11, 15, 25, 0.94) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 2px solid #000000 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 2.5px 2.5px 0 #000000 !important;
-  color: #FFFFFF !important;
-  padding: 10px 14px !important;
-  max-height: clamp(200px, 32vh, 270px) !important;
+
+/* Scroll-safe middle stage inside CRT screen (prevents top/bottom clipping) */
+.mg-screen-stage {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
   overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-right: 2px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent !important;
 }
 
-.mg-win-header {
-  gap: 12px !important;
-  margin-bottom: 2px !important;
+.mg-screen-stage::-webkit-scrollbar {
+  width: 6px !important;
 }
 
+.mg-screen-stage::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+.mg-screen-stage::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-radius: 999px !important;
+}
+
+.mg-screen-stage::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+.mg-screen-stage.is-game-over .mg-top-command {
+  gap: 8px !important;
+}
+
+/* ── Main Completed Showcase Banner (100% Unclipped, Zero Height Cap) ── */
+.mg-banner,
 .mg-banner-win,
 .mg-banner-neutral,
 .mg-banner-error {
-  background: rgba(11, 15, 25, 0.94) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 2.5px 2.5px 0 #000000 !important;
+  display: block !important;
+  align-items: stretch !important;
+  background: rgba(9, 12, 18, 0.96) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), 0 0 0 2px #000000 !important;
+  color: #F8FAFC !important;
+  padding: 14px 16px !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.mg-banner-body {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+}
+
+.mg-win-header {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  flex-wrap: nowrap !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+}
+
+.mg-win-info {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.mg-win-info-top {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
 }
 
 .mg-banner-title {
-  color: #FCE028 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: flex-start !important;
+  color: #090C12 !important;
+  background: #F8FAFC !important;
+  border: 1.5px solid #FFFFFF !important;
+  border-radius: 5px !important;
+  padding: 4px 10px !important;
   font-family: var(--mg-pixel) !important;
-  font-size: 11.5px !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.06em !important;
-  text-shadow: 1.5px 1.5px 0 #000000 !important;
-  margin: 0 0 6px !important;
+  letter-spacing: 0.08em !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
 }
 
 .mg-banner-desc {
-  color: #E2E8F0 !important;
+  color: #CBD5E1 !important;
   font-size: 13px !important;
   font-weight: 600 !important;
-  text-shadow: 1px 1px 0 #000000 !important;
+  text-shadow: none !important;
+  margin: 0 !important;
 }
 
-/* ── Revealed Answer Card ── */
+/* ── Revealed Answer Card: Full Uncut Poster + Title + 2x2 Fact Sheet ── */
+.mg-answer {
+  width: 100% !important;
+  min-width: 0 !important;
+  background: #111622 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.mg-answer-layout {
+  display: flex !important;
+  gap: 14px !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
 .mg-answer-poster-frame {
-  width: 60px !important;
-  height: 85px !important;
+  width: 112px !important;
+  height: 168px !important;
+  aspect-ratio: 2 / 3 !important;
+  border-radius: 8px !important;
+  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  background: #090C12 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), 2px 2px 0 #000000 !important;
+  overflow: hidden !important;
   flex-shrink: 0 !important;
+}
+
+.mg-answer-poster {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block !important;
+}
+
+.mg-answer-content {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.mg-answer-title-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
 }
 
 .mg-answer-title {
   color: #FFFFFF !important;
-  font-size: 16px !important;
+  font-family: var(--mg-sans) !important;
+  font-size: clamp(18px, 2vw, 23px) !important;
   font-weight: 800 !important;
-  text-shadow: 1.5px 1.5px 0 #000000 !important;
-}
-
-.mg-answer-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 4px 8px !important;
-}
-
-.mg-answer-fact {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: 6px !important;
-  padding: 3px 7px !important;
-  box-shadow: 1.5px 1.5px 0 #000000 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+  margin: 0 !important;
 }
 
 .mg-answer-year {
-  color: #38BDF8 !important;
-  font-weight: 700 !important;
+  color: #A1A1AA !important;
+  font-weight: 600 !important;
   opacity: 1 !important;
-  text-shadow: 1.5px 1.5px 0 #000000 !important;
+  text-shadow: none !important;
+}
+
+.mg-answer-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
 }
 
 .mg-answer-pill {
-  background: #1E293B !important;
-  color: #38BDF8 !important;
-  border: 1px solid #38BDF8 !important;
+  background: #1C2333 !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 4px !important;
+  padding: 3.5px 7px !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 7px !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1 !important;
+}
+
+.mg-answer-facts {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px 9px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.mg-answer-fact {
+  background: #181F2E !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 6px !important;
+  padding: 6px 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.mg-answer-fact dt {
+  color: #94A3B8 !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 6.8px !important;
+  letter-spacing: 0.06em !important;
+  opacity: 1 !important;
+  text-transform: uppercase !important;
+}
+
+.mg-answer-fact dd {
+  color: #F8FAFC !important;
+  font-family: var(--mg-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+}
+
+/* ── Victory Sticker Deck & Telemetry (Monochrome Tonal Shades) ── */
+.mg-sticker-board {
+  background: #111622 !important;
+  background-image: none !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  padding: 10px 12px !important;
+  gap: 8px !important;
+  color: #F8FAFC !important;
+}
+
+.mg-sticker-board-bar {
+  padding-bottom: 6px !important;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16) !important;
+}
+
+.mg-sticker-board-kicker {
+  color: #F8FAFC !important;
   font-family: var(--mg-pixel) !important;
   font-size: 7.5px !important;
   letter-spacing: 0.05em !important;
 }
 
-.mg-answer-fact {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: 6px !important;
-  padding: 6px 10px !important;
-  box-shadow: 1.5px 1.5px 0 #000000 !important;
+.mg-sticker-board-datetime {
+  color: #94A3B8 !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 7px !important;
 }
 
-.mg-answer-fact dt {
-  color: #FBBF24 !important;
+.mg-sticker-board-status {
+  background: #232B3E !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  border-radius: 4px !important;
+  padding: 3px 8px !important;
   font-family: var(--mg-pixel) !important;
   font-size: 7.5px !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mg-sticker-board.is-lost .mg-sticker-board-status {
+  background: #181D28 !important;
+  color: #CBD5E1 !important;
+  border: 1px dashed rgba(255, 255, 255, 0.28) !important;
+}
+
+.mg-sticker-deck-hint {
+  color: #94A3B8 !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 6.8px !important;
+}
+
+.mg-sticker-row {
+  display: grid !important;
+  grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr !important;
+  gap: 8px !important;
+}
+
+.mg-diecut-sticker {
+  border: 2px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 8px !important;
+  padding: 7px 6px !important;
+  min-height: 64px !important;
+  transform: none !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, border-color 0.14s ease !important;
+}
+
+.mg-diecut-sticker:hover {
+  transform: translateY(-2px) !important;
+  border-color: #FFFFFF !important;
+}
+
+.mg-diecut-sticker:active {
+  transform: scale(0.97) !important;
+}
+
+.mg-sticker-mission,
+.mg-sticker-gameover {
+  background: linear-gradient(180deg, #1A2130 0%, #0D1119 100%) !important;
+}
+
+.mg-mission-line1 {
+  color: #FFFFFF !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.04em !important;
+  text-shadow: 0 1px 2px #000000 !important;
+}
+
+.mg-mission-line2 {
+  color: #CBD5E1 !important;
+  font-size: 11px !important;
   letter-spacing: 0.06em !important;
-  opacity: 1 !important;
+  text-shadow: 0 1px 2px #000000 !important;
 }
 
-.mg-answer-fact dd {
+.mg-gameover-line {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: #E2E8F0 !important;
+  filter: none !important;
+  font-size: 10px !important;
+}
+
+.mg-sticker-aura {
+  background: #F4F5F7 !important;
+  border-color: #FFFFFF !important;
+}
+
+.mg-aura-num {
+  color: #090C12 !important;
+  font-size: 11px !important;
+  text-shadow: none !important;
+}
+
+.mg-aura-word {
+  color: #334155 !important;
+  font-size: 9.5px !important;
+  text-shadow: none !important;
+}
+
+.mg-sticker-cat-diecut,
+.mg-sticker-pixel {
+  background: linear-gradient(180deg, #1B2232 0%, #101520 100%) !important;
+}
+
+.mg-sticker-cat-diecut-inner {
+  width: 34px !important;
+  height: 34px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+}
+
+.mg-sticker-cat-diecut-img {
+  filter: grayscale(100%) contrast(1.15) !important;
+}
+
+.mg-sticker-cat-diecut-badge {
+  background: rgba(9, 12, 18, 0.9) !important;
   color: #FFFFFF !important;
-  font-size: 13px !important;
+}
+
+.mg-sticker-cat-diecut-label,
+.mg-pixel-sticker-label {
+  color: #E2E8F0 !important;
+  font-size: 6.2px !important;
+}
+
+.mg-pixel-sticker-svg {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.mg-telemetry-strip {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+}
+
+.mg-telemetry-cell {
+  background: #181F2E !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 6px !important;
+  padding: 6px 8px !important;
+}
+
+.mg-telemetry-key {
+  color: #94A3B8 !important;
+  font-size: 6.2px !important;
+}
+
+.mg-telemetry-val {
+  color: #FFFFFF !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
-  text-shadow: 1px 1px 0 #000000 !important;
 }
 
-/* ── ScoreCard Face & Flipper ── */
-.mg-sc-face {
-  background: #0B0F19 !important;
-  border: 2px solid #000000 !important;
+.mg-sticker-toast,
+.mg-sc-toast {
+  background: #181F2E !important;
   color: #FFFFFF !important;
-  box-shadow: 3px 3px 0 #000000 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.mg-sc-toast-dot {
+  color: #FFFFFF !important;
+}
+
+/* ── Two-Sided Collector ScoreCard (Right Column — Complete & Unclipped) ── */
+.mg-sc {
+  width: 356px !important;
+  max-width: 100% !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+.mg-sc-face {
+  background: #111622 !important;
+  border: 2px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 10px !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
 .mg-sc-front {
-  background: radial-gradient(circle at 50% 20%, #1E293B 0%, #0B0F19 85%) !important;
-  min-height: 155px !important;
-  max-height: 175px !important;
-  padding: 8px 12px !important;
-}
-
-.mg-sc-hero-wordmark {
-  padding: 4px 0 !important;
-  gap: 4px !important;
+  background: linear-gradient(155deg, #1E2638 0%, #111622 55%, #090C12 100%) !important;
+  min-height: 212px !important;
+  max-height: none !important;
+  padding: 12px 14px !important;
 }
 
 .mg-sc-front-meta {
   color: #94A3B8 !important;
   font-family: var(--mg-pixel) !important;
-  font-size: 8px !important;
+  font-size: 7.5px !important;
+  opacity: 1 !important;
 }
 
-.mg-sc-hero-line1 {
-  color: #F87171 !important;
-  font-family: var(--mg-pixel) !important;
-  font-size: 20px !important;
-  text-shadow: 2px 2px 0 #000000 !important;
+.mg-sc-front-hero-wrap {
+  gap: 14px !important;
+  margin: auto 0 !important;
+  padding: 8px 0 !important;
 }
 
+.mg-sc-front-avatar-badge {
+  background: #090C12 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.38) !important;
+  border-radius: 8px !important;
+  padding: 4px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+.mg-sc-front-avatar-img {
+  width: 54px !important;
+  height: 54px !important;
+  filter: grayscale(100%) contrast(1.12) !important;
+}
+
+.mg-sc-front-avatar-tag {
+  color: #E2E8F0 !important;
+  font-size: 6.2px !important;
+}
+
+.mg-sc-hero-wordmark {
+  padding: 4px 0 !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.mg-sc-hero-line1,
 .mg-sc:not(.is-lost) .mg-sc-hero-line1 {
-  color: #FCE028 !important;
+  color: #FFFFFF !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 21px !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.mg-sc-reg {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #CBD5E1 !important;
 }
 
 .mg-sc-hero-line2 {
-  background: #000000 !important;
-  color: #FCE028 !important;
-  border: 1.5px solid #FCE028 !important;
+  background: #F8FAFC !important;
+  color: #090C12 !important;
+  border: 2px solid #FFFFFF !important;
+  border-radius: 6px !important;
   font-family: var(--mg-pixel) !important;
   font-size: 16px !important;
-  padding: 3px 8px !important;
-  text-shadow: 1.5px 1.5px 0 #000000 !important;
+  padding: 5px 12px !important;
+  text-shadow: none !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
 }
 
 .mg-sc-front-footer {
-  border-top: 1.5px dashed rgba(255, 255, 255, 0.25) !important;
+  border-top: 1px dashed rgba(255, 255, 255, 0.22) !important;
+  padding-top: 8px !important;
 }
 
 .mg-sc-front-role {
   color: #E2E8F0 !important;
   font-family: var(--mg-pixel) !important;
-  font-size: 8.5px !important;
-}
-
-.mg-sc-front-hint {
-  color: #38BDF8 !important;
-  font-family: var(--mg-pixel) !important;
   font-size: 8px !important;
 }
 
+.mg-sc-front-hint {
+  background: #232C3F !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 6.8px !important;
+  padding: 3.5px 6px !important;
+}
+
+/* ── ScoreCard Side B (Back Breakdown Sheet) ── */
+.mg-sc-back {
+  padding: 6px !important;
+  min-height: 212px !important;
+}
+
 .mg-sc-back-frame {
-  background: #0B0F19 !important;
+  background: #0E131D !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+.mg-sc-back-top {
+  grid-template-columns: 96px 1fr !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.mg-sc-portrait {
+  background: #080B10 !important;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  min-height: 164px !important;
+}
+
+.mg-sc-cat-avatar {
+  filter: grayscale(100%) contrast(1.15) !important;
+}
+
+.mg-sc-pfp-kicker {
+  background: rgba(9, 12, 18, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
   color: #FFFFFF !important;
+}
+
+.mg-pfp-dot {
+  background: #FFFFFF !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8) !important;
+}
+
+.mg-sc-portrait-tag {
+  background: #F8FAFC !important;
+  color: #090C12 !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: none !important;
 }
 
 .mg-sc-ledger-row {
-  color: #FFFFFF !important;
+  color: #F8FAFC !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  padding: 4px 8px !important;
+}
+
+.mg-sc-ledger-row.is-brand {
+  background: #171E2C !important;
 }
 
 .mg-sc-ledger-row.is-brand span {
-  color: #FCE028 !important;
+  color: #FFFFFF !important;
   font-family: var(--mg-pixel) !important;
+  font-size: 9.5px !important;
 }
 
 .mg-sc-ledger-row.is-subtitle span {
-  color: #38BDF8 !important;
+  color: #CBD5E1 !important;
+  font-style: normal !important;
+}
+
+.mg-sc-ledger-row.is-stat {
+  font-style: normal !important;
 }
 
 .mg-sc-ledger-row.is-stat span {
@@ -6880,49 +7308,276 @@ body {
 }
 
 .mg-sc-ledger-row.is-stat strong {
-  color: #FCE028 !important;
-  font-family: var(--mg-pixel) !important;
-}
-
-.mg-sc-tagline-bar p {
-  color: #E2E8F0 !important;
-}
-
-/* ── Victory Sticker Deck ── */
-.mg-sticker-board {
-  background: rgba(0, 0, 0, 0.45) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: 8px !important;
-}
-
-.mg-sticker-board-kicker {
-  color: #FBBF24 !important;
-  font-family: var(--mg-pixel) !important;
-  font-size: 8px !important;
-}
-
-.mg-sticker-board-datetime {
-  color: #94A3B8 !important;
+  color: #FFFFFF !important;
   font-family: var(--mg-pixel) !important;
   font-size: 7.5px !important;
 }
 
-.mg-sticker-board-status {
-  color: #F87171 !important;
-  font-family: var(--mg-pixel) !important;
-  font-size: 8.5px !important;
+.mg-sc-ledger-row.is-bonus {
+  background: #1D2536 !important;
+  color: #FFFFFF !important;
 }
 
-.mg-sc:not(.is-lost) .mg-sticker-board-status {
-  color: #22C55E !important;
+.mg-sc-ledger-row.is-bonus span,
+.mg-sc-ledger-row.is-bonus strong {
+  color: #FFFFFF !important;
 }
 
-.mg-sticker-deck-hint {
+.mg-sc-ledger-row.is-total {
+  background: #253046 !important;
+}
+
+.mg-sc-ledger-row.is-total span,
+.mg-sc-ledger-row.is-total strong {
+  color: #FFFFFF !important;
+}
+
+.mg-sc-stamp-box {
+  border-left: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  background: #131926 !important;
+}
+
+.mg-sc-stamp-circle {
+  background: #F8FAFC !important;
+  color: #090C12 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.mg-sc-tagline-bar {
+  background: #151C2A !important;
+  padding: 5px 8px !important;
+}
+
+.mg-sc-tagline-bar p {
   color: #CBD5E1 !important;
-  font-size: 8px !important;
+  font-size: 10.5px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
 }
 
-.mg-diecut-sticker {
-  border: 2px solid #000000 !important;
-  box-shadow: 2px 2px 0 #000000 !important;
+/* ── ScoreCard Controls & Action Buttons (High-Contrast Monochrome Tonal) ── */
+.mg-sc-flip-btn {
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 7px 10px !important;
+  border-radius: 7px !important;
+  background: #181F2E !important;
+  color: #F8FAFC !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 7.5px !important;
+  letter-spacing: 0.04em !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease !important;
+}
+
+.mg-sc-flip-btn:hover {
+  background: #253046 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+}
+
+.mg-sc-flip-btn:active {
+  transform: scale(0.98) !important;
+}
+
+.mg-sc-format-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 2px 0 !important;
+}
+
+.mg-sc-format-label {
+  color: #94A3B8 !important;
+  font-size: 7px !important;
+  opacity: 1 !important;
+}
+
+.mg-sc-fmt-btn {
+  background: #141923 !important;
+  color: #CBD5E1 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 5px !important;
+  padding: 5px 8px !important;
+  font-size: 7px !important;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+}
+
+.mg-sc-fmt-btn:hover {
+  background: #1F283A !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.mg-sc-fmt-btn.is-active {
+  background: #F8FAFC !important;
+  color: #090C12 !important;
+  border-color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.mg-sc-btn-share-img {
+  height: 38px !important;
+  background: #F8FAFC !important;
+  color: #090C12 !important;
+  border: 2px solid #FFFFFF !important;
+  border-radius: 8px !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 9px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
+  transition: background-color 0.14s ease, transform 0.1s ease !important;
+}
+
+.mg-sc-btn-share-img:hover:not(:disabled) {
+  background: #E2E8F0 !important;
+  color: #090C12 !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55) !important;
+}
+
+.mg-sc-btn-share-img:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.mg-sc-actions-row {
+  gap: 6px !important;
+}
+
+.mg-sc-btn-sub {
+  height: 32px !important;
+  background: #181F2E !important;
+  color: #F1F5F9 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 6px !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 7px !important;
+  box-shadow: none !important;
+  gap: 5px !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease !important;
+}
+
+.mg-sc-btn-sub:hover:not(:disabled) {
+  background: #253046 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
+}
+
+.mg-sc-btn-sub:active:not(:disabled) {
+  transform: scale(0.97) !important;
+}
+
+.mg-sc-btn-reset {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 34px !important;
+  padding: 7px 12px !important;
+  border-radius: 7px !important;
+  background: #111622 !important;
+  color: #CBD5E1 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  font-family: var(--mg-pixel) !important;
+  font-size: 7.5px !important;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease !important;
+}
+
+.mg-sc-btn-reset:hover {
+  background: #1E2638 !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+  transform: translateY(-1px) !important;
+}
+
+.mg-sc-btn-reset:active {
+  transform: scale(0.98) !important;
+}
+
+/* ── Tablet & Mobile Responsive Post-Game Reflow (Zero Clipping at 375px–960px) ── */
+@media (max-width: 960px) {
+  .mg-win-header {
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .mg-sc {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .mg-banner,
+  .mg-banner-win,
+  .mg-banner-neutral {
+    padding: 10px 10px !important;
+  }
+
+  .mg-answer {
+    padding: 10px !important;
+  }
+
+  .mg-answer-layout {
+    gap: 10px !important;
+  }
+
+  .mg-answer-poster-frame {
+    width: 84px !important;
+    height: 126px !important;
+  }
+
+  .mg-answer-title {
+    font-size: 16.5px !important;
+  }
+
+  .mg-answer-facts {
+    grid-template-columns: 1fr !important;
+    gap: 5px !important;
+  }
+
+  .mg-answer-fact {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    padding: 5px 8px !important;
+  }
+
+  .mg-sticker-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .mg-telemetry-strip {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mg-casefile-bar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .mg-casefile-bar-left,
+  .mg-casefile-bar-right {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+  }
+
+  .mg-guess-title {
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+}
+
+.mg-poster-placeholder {
+  background: #141923 !important;
+  color: #94A3B8 !important;
+}
+
+.mg-poster-fallback-text {
+  color: #E2E8F0 !important;
 }
